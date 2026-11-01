@@ -1,37 +1,35 @@
-# Lädt die Website bei jeder Änderung automatisch per FTP in den Ordner jelk/ auf dem Webspace (ohne Passwortschutz).
-# Hauptadresse ist jelkdigital.de über GitHub Pages; der Webspace ist nur noch eine Kopie.
+# Leitet den alten Webspace (jelk.kiterunner.net, Ordner jelk/) dauerhaft auf jelkdigital.de um.
+# Die Website selbst liegt nur noch auf GitHub Pages (jelkdigital.de) und wird nicht mehr per FTP hochgeladen.
 # Benötigte GitHub-Secrets: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
-name: Website hochladen
+name: Alten Webspace umleiten
 
 on:
   push:
     branches: [main]
+    paths: [.github/workflows/upload.yml]
   workflow_dispatch:
 
 concurrency: upload
 
 env:
-  WEBSITE_URL: http://jelk.kiterunner.net
+  ALTE_URL: http://jelk.kiterunner.net
+  NEUE_URL: https://jelkdigital.de
 
 jobs:
-  upload:
+  umleiten:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      # 1. .htaccess ohne Passwortschutz erzeugen (ersetzt die alte mit Passwort)
+      # 1. .htaccess mit 301-Weiterleitung erzeugen (Pfad bleibt erhalten, z. B. /bilder/x.jpg → jelkdigital.de/bilder/x.jpg)
       - name: .htaccess vorbereiten
         run: |
           mkdir -p schutz
           cat > schutz/.htaccess <<HTACCESS
           # Automatisch erzeugt von GitHub (siehe .github/workflows/upload.yml)
-          # Immer die JELK-Seite (index.html) als Startseite zeigen, nicht die alte index.htm im Ordner
-          DirectoryIndex index.html index.htm
-          <FilesMatch "^\.(htpasswd|stand-.*\.json)$">
-            Require all denied
-          </FilesMatch>
+          # Die JELK-Website gibt es nur noch unter jelkdigital.de
+          Redirect 301 / $NEUE_URL/
           HTACCESS
           sed -i 's/^          //' schutz/.htaccess
+          cat schutz/.htaccess
       - name: .htaccess hochladen
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -42,43 +40,13 @@ jobs:
           local-dir: ./schutz/
           state-name: .stand-schutz.json
 
-      # 2. Reste des alten Passwortschutzes vom Server löschen
-      - name: Alte Schutz-Dateien löschen
-        env:
-          SERVER: ${{ secrets.FTP_SERVER }}
-          NUTZER: ${{ secrets.FTP_USERNAME }}
-          PW: ${{ secrets.FTP_PASSWORD }}
-        run: |
-          for f in .htpasswd robots.txt .staticrypt.json verschluesseln.mjs; do
-            curl -s --user "$NUTZER:$PW" "ftp://$SERVER/" -Q "DELE jelk/$f" -o /dev/null || true
-          done
-
-      # 3. Website mit lftp hochladen: eine Datei nach der anderen, bei Abbruch automatisch neu verbinden
-      # (der Server blockt zu viele Verbindungen kurz hintereinander). Dateien von Papa im Ordner bleiben unberührt.
-      - name: Website hochladen
-        env:
-          SERVER: ${{ secrets.FTP_SERVER }}
-          NUTZER: ${{ secrets.FTP_USERNAME }}
-          PW: ${{ secrets.FTP_PASSWORD }}
-        run: |
-          sudo apt-get install -y -qq lftp > /dev/null
-          lftp -u "$NUTZER,$PW" "$SERVER" -e "
-            set ftp:ssl-allow no;
-            set net:max-retries 8;
-            set net:reconnect-interval-base 5;
-            set net:reconnect-interval-max 30;
-            set net:timeout 30;
-            mirror -R --verbose=1 --parallel=1               --exclude-glob .git* --exclude-glob .github/ --exclude-glob alt/               --exclude-glob schutz/ --exclude-glob README.md --exclude-glob CNAME               ./ jelk/;
-            quit"
-
-      # 4. Prüfen, dass die Seite ohne Passwort erreichbar ist
-      - name: Erreichbarkeit prüfen
+      # 2. Prüfen, dass die alte Adresse auf jelkdigital.de weiterleitet
+      - name: Weiterleitung prüfen
         run: |
           for i in 1 2 3 4 5 6; do
-            CODE=$(curl -s -o /dev/null -w '%{http_code}' -A "Mozilla/5.0" "$WEBSITE_URL/")
-            echo "Versuch $i – Antwort: $CODE"
-            [ "$CODE" = "200" ] && exit 0
-            [ "$CODE" = "429" ] || break
+            ANTWORT=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -A "Mozilla/5.0" "$ALTE_URL/")
+            echo "Versuch $i – Antwort: $ANTWORT"
+            case "$ANTWORT" in "301 $NEUE_URL/"*) exit 0 ;; esac
             sleep 20
           done
-          echo "Achtung: Die Seite antwortet nicht mit 200 (Antwort $CODE)!"; exit 1
+          echo "Achtung: $ALTE_URL leitet nicht auf $NEUE_URL weiter!"; exit 1

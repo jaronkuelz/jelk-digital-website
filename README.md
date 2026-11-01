@@ -1,6 +1,6 @@
 # JELK Digital – Website
 
 - Öffentlich unter https://jelkdigital.de über GitHub Pages (Branch `main`, Ordner `/`), ohne Passwortschutz.
-- Zusätzlich lädt jede Änderung auf `main` die Seite per FTP auf den alten Webspace (`.github/workflows/upload.yml`).
-- `alt/` wird nicht per FTP hochgeladen (nur Backups und Bausteine), ist über GitHub Pages aber erreichbar.
+- Der alte Webspace (jelk.kiterunner.net) leitet per 301 auf jelkdigital.de um (`.github/workflows/upload.yml` lädt dort nur noch eine `.htaccess` hoch).
+- `alt/` (nur Backups und Bausteine) ist über GitHub Pages erreichbar.
 - Impressum und Datenschutz stehen in `index.html` (Hosting: GitHub Pages, Domain + Mail: Variomedia).
