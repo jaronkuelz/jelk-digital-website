@@ -183,6 +183,12 @@
   .vitrine .handy { width: 270px; margin: 0 auto; }
   .vitrine iframe { transition: opacity 0.35s; }
   .vitrine.wechselt iframe { opacity: 0; }
+  /* Leerer Stil (noch kein Beispiel): Hinweis statt Website */
+  .vitrine-leer { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; padding: 16px; text-align: center; background: var(--elfenbein); color: var(--leise-hell); font-family: var(--serif); font-size: 1.6rem; line-height: 1.2; }
+  .handy .vitrine-leer { font-size: 1.2rem; }
+  .vitrine.leer .vitrine-leer { display: flex; }
+  .vitrine.leer iframe { visibility: hidden; }
+  #vitrine-link[hidden] { display: none; }
   .vitrine-info { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 24px; margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--linie-hell); }
   .vitrine-info h3 { font-size: 1.9rem; }
   .vitrine-info p { color: var(--leise-hell); font-size: 0.97rem; }
@@ -379,29 +385,32 @@
           <h2>So könnte <em>deine</em> Website aussehen.</h2>
         </div>
         <div class="tabs" role="tablist" aria-label="Beispiel auswählen">
-          <button role="tab" id="tab-cafe" aria-controls="vitrine" aria-selected="true" data-beispiel="cafe">Café</button>
-          <button role="tab" id="tab-restaurant" aria-controls="vitrine" aria-selected="false" tabindex="-1" data-beispiel="restaurant">Restaurant</button>
-          <button role="tab" id="tab-bistro" aria-controls="vitrine" aria-selected="false" tabindex="-1" data-beispiel="bistro">Modern</button>
+          <button role="tab" id="tab-elegant" aria-controls="vitrine" aria-selected="true" data-beispiel="elegant">Elegant</button>
+          <button role="tab" id="tab-gemuetlich" aria-controls="vitrine" aria-selected="false" tabindex="-1" data-beispiel="gemuetlich">Gemütlich</button>
+          <button role="tab" id="tab-traditionell" aria-controls="vitrine" aria-selected="false" tabindex="-1" data-beispiel="traditionell">Traditionell</button>
+          <button role="tab" id="tab-frech" aria-controls="vitrine" aria-selected="false" tabindex="-1" data-beispiel="frech">Frech</button>
+          <button role="tab" id="tab-klar" aria-controls="vitrine" aria-selected="false" tabindex="-1" data-beispiel="klar">Klar</button>
         </div>
       </div>
 
       <!-- Die Live-Beispiele laden erst, wenn man in die Nähe scrollt (siehe Script: data-src) -->
-      <div class="vitrine einblenden" id="vitrine" role="tabpanel" aria-labelledby="tab-cafe">
+      <!-- Fünf Stilrichtungen. Ein Beispiel ohne Datei (datei: "" im Script) zeigt den Hinweis "folgt in Kürze". -->
+      <div class="vitrine einblenden" id="vitrine" role="tabpanel" aria-labelledby="tab-elegant">
         <div class="browser">
-          <div class="browser-leiste"><i></i><i></i><i></i><span id="vitrine-url">dein-cafe.de</span></div>
-          <div class="bildschirm" data-breite="1280"><iframe id="vitrine-gross" data-src="beispiele/cafe.html" title="Beispiel-Website am Computer"></iframe></div>
+          <div class="browser-leiste"><i></i><i></i><i></i><span id="vitrine-url">dein-restaurant.de</span></div>
+          <div class="bildschirm" data-breite="1280"><iframe id="vitrine-gross" data-src="beispiele/elegant/index.html" title="Beispiel-Website am Computer"></iframe><p class="vitrine-leer" aria-hidden="true">Beispiel folgt in Kürze</p></div>
         </div>
         <div class="handy">
-          <div class="bildschirm" data-breite="390"><iframe id="vitrine-handy" data-src="beispiele/cafe.html" tabindex="-1" title="Beispiel-Website am Handy"></iframe></div>
+          <div class="bildschirm" data-breite="390"><iframe id="vitrine-handy" data-src="beispiele/elegant/index.html" tabindex="-1" title="Beispiel-Website am Handy"></iframe><p class="vitrine-leer" aria-hidden="true">Folgt in Kürze</p></div>
         </div>
       </div>
 
       <div class="vitrine-info einblenden">
         <div>
-          <h3 id="vitrine-titel">Café Morgenrot</h3>
-          <p id="vitrine-text">Hell und gemütlich – für Cafés, Bäckereien und Brunch.</p>
+          <h3 id="vitrine-titel">Noctelle</h3>
+          <p id="vitrine-text">Dunkel und edel – für gehobene Restaurants und Weinbars.</p>
         </div>
-        <a class="link-pfeil" id="vitrine-link" href="beispiele/cafe.html" target="_blank" rel="noopener">Live ansehen ↗</a>
+        <a class="link-pfeil" id="vitrine-link" href="beispiele/elegant/index.html" target="_blank" rel="noopener">Live ansehen ↗</a>
       </div>
       <p class="individuell einblenden">Jede Website wird individuell für deinen Laden gestaltet – mit deinen Fotos, deiner Karte und deinem Stil.</p>
 
@@ -628,10 +637,13 @@
   }
 
   // Beispiele umschalten
+  // datei: "" = noch kein Beispiel → Geräte zeigen "folgt in Kürze", der Live-Link ist ausgeblendet
   const BEISPIELE = {
-    cafe:       { datei: "beispiele/cafe.html",       url: "dein-cafe.de",       titel: "Café Morgenrot", text: "Hell und gemütlich – für Cafés, Bäckereien und Brunch." },
-    restaurant: { datei: "beispiele/restaurant.html", url: "dein-restaurant.de", titel: "Trattoria Lume", text: "Dunkel und stimmungsvoll – für Restaurants mit Atmosphäre." },
-    bistro:     { datei: "beispiele/bistro.html",     url: "dein-bistro.de",     titel: "Saison",         text: "Ehrlich und regional – für Restaurants mit Saisonküche." }
+    elegant:      { datei: "beispiele/elegant/index.html", url: "dein-restaurant.de", titel: "Noctelle",     text: "Dunkel und edel – für gehobene Restaurants und Weinbars." },
+    gemuetlich:   { datei: "", url: "dein-cafe.de",       titel: "Gemütlich",    text: "Beispiel folgt in Kürze." },
+    traditionell: { datei: "", url: "dein-gasthaus.de",   titel: "Traditionell", text: "Beispiel folgt in Kürze." },
+    frech:        { datei: "", url: "dein-imbiss.de",     titel: "Frech",        text: "Beispiel folgt in Kürze." },
+    klar:         { datei: "", url: "dein-bistro.de",     titel: "Klar",         text: "Beispiel folgt in Kürze." }
   };
   const vitrine = document.getElementById("vitrine");
   const vitrineFrames = [document.getElementById("vitrine-gross"), document.getElementById("vitrine-handy")];
@@ -639,8 +651,11 @@
 
   // Live-Beispiel nur in die Geräte laden, die gerade sichtbar sind (am Handy ist der Computer-Rahmen ausgeblendet)
   const ladeVitrine = () => {
+    const leer = !vitrineFrames[0].dataset.src;
+    vitrine.classList.toggle("leer", leer);
     if (!vitrineAktiv) return;
     vitrineFrames.forEach((f) => {
+      if (leer) { if (f.hasAttribute("src")) f.removeAttribute("src"); return; }
       if (f.offsetParent !== null && f.getAttribute("src") !== f.dataset.src) f.src = f.dataset.src;
     });
   };
@@ -671,7 +686,9 @@
         document.getElementById("vitrine-url").textContent = b.url;
         document.getElementById("vitrine-titel").textContent = b.titel;
         document.getElementById("vitrine-text").textContent = b.text;
-        document.getElementById("vitrine-link").href = b.datei;
+        const link = document.getElementById("vitrine-link");
+        link.hidden = !b.datei;
+        if (b.datei) link.href = b.datei;
         setTimeout(() => vitrine.classList.remove("wechselt"), 250);
       }, 300);
     });

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <script src="/passwort.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Noctelle – Moderne französische Küche und Weinbar</title>
+  <meta name="description" content="Noctelle in Musterstadt: moderne französische Küche und Weinbar. Speisekarte, Öffnungszeiten und Tischreservierung.">
+  <meta name="theme-color" content="#12100E">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/cormorant-garamond-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    /* Sicherheitsnetz: lädt script.js nicht, bleibt kein Inhalt unsichtbar */
+    window.addEventListener('load', function () {
+      if (!window.noctelleReady) document.documentElement.classList.remove('js');
+    });
+  </script>
+  <script src="script.js" defer></script>
+</head>
+<body
+  data-placeholder-label="Bild fehlt – Motiv:"
+  data-menu-open-label="Menü"
+  data-menu-close-label="Schließen">
+
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="wordmark" href="#start" aria-label="Noctelle, zum Seitenanfang">Noctelle</a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation">
+        <span class="nav-toggle__label">Menü</span>
+        <span class="nav-toggle__icon" aria-hidden="true"></span>
+      </button>
+
+      <nav class="nav" id="hauptnavigation" aria-label="Hauptnavigation">
+        <ul class="nav__list">
+          <li><a href="#ueber-uns">Über uns</a></li>
+          <li><a href="#speisekarte">Speisekarte</a></li>
+          <li><a href="#galerie">Galerie</a></li>
+          <li><a href="#oeffnungszeiten">Öffnungszeiten</a></li>
+          <li><a href="#anfahrt">Anfahrt</a></li>
+          <li class="nav__cta"><a class="button" href="#reservierung">Tisch reservieren</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+
+    <!-- STARTBEREICH -->
+    <section class="hero" id="start" aria-labelledby="hero-titel">
+      <div class="hero__media media media--cover">
+        <img src="bilder/hero.jpg" alt="Speisesaal am Abend mit dunklen Tischen, Holzsäulen und warmen Wandleuchten" width="2400" height="1600" fetchpriority="high">
+      </div>
+      <div class="hero__content">
+        <h1 class="hero__title" id="hero-titel">Noctelle</h1>
+        <p class="hero__lead">Moderne französische Küche und Weinbar in Musterstadt</p>
+        <a class="button" href="#reservierung">Tisch reservieren</a>
+      </div>
+    </section>
+
+    <!-- ÜBER UNS -->
+    <section class="section about" id="ueber-uns" aria-labelledby="ueber-uns-titel">
+      <div class="container about__grid">
+        <div class="about__text reveal">
+          <h2 id="ueber-uns-titel">Über uns</h2>
+          <p>Im Noctelle kochen wir französisch, aber nicht nach Lehrbuch. Klassiker wie Bouillabaisse oder Coq au Vin bereiten wir mit Fisch, Geflügel und Gemüse aus der Region zu und passen die Karte dem an, was der Markt gerade liefert.</p>
+          <p>An der Weinbar schenken wir rund 120 Weine aus Frankreich aus, viele davon auch im Glas. Sie können dort ohne Reservierung einkehren, zu einem Glas Champagner vor dem Essen oder zu Käse und Wein am späten Abend.</p>
+          <p>Der Speisesaal hat 48 Plätze. Für Geschäftsessen und kleine Gesellschaften bis 12 Personen steht ein abgetrennter Raum zur Verfügung.</p>
+        </div>
+        <figure class="about__figure reveal">
+          <div class="media media--portrait">
+            <img src="bilder/ueber-uns.jpg" alt="Ein Koch richtet mit einer Pinzette Kräuter auf einem Teller an" width="1200" height="1500" loading="lazy">
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SPEISEKARTE -->
+    <section class="section menu" id="speisekarte" aria-labelledby="speisekarte-titel">
+      <div class="container container--narrow">
+        <header class="section__head reveal">
+          <h2 id="speisekarte-titel">Speisekarte</h2>
+          <p class="section__intro">Unsere Karte wechselt alle sechs Wochen. Alle Preise in Euro inklusive Mehrwertsteuer.</p>
+        </header>
+
+        <div class="menu__group reveal">
+          <h3 class="menu__heading">Vorspeisen</h3>
+          <ul class="menu__list">
+            <li class="dish">
+              <p class="dish__name">Jakobsmuschel</p>
+              <p class="dish__desc">Blumenkohl, braune Butter, geröstete Haselnuss</p>
+              <p class="dish__price">24 €</p>
+            </li>
+            <li class="dish">
+              <p class="dish__name">Rindertatar</p>
+              <p class="dish__desc">Eigelb, Kapern, Schalotte, Sauerteigchip</p>
+              <p class="dish__price">22 €</p>
+            </li>
+            <li class="dish">
+              <p class="dish__name">Zwiebelsuppe</p>
+              <p class="dish__desc">Mit Comté gratiniert, Thymian</p>
+              <p class="dish__price">14 €</p>
+            </li>
+            <li class="dish">
+              <p class="dish__name">Ziegenfrischkäse</p>
+              <p class="dish__desc">Gebackene Rote Bete, Walnuss, Akazienhonig</p>
+              <p class="dish__price">17 €</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="menu__group reveal">
+          <h3 class="menu__heading">Hauptgerichte</h3>
+          <ul class="menu__list">
+            <li class="dish">
+              <p class="dish__name">Bouillabaisse</p>
+              <p class="dish__desc">Seeteufel und Rotbarbe, Rouille, Safrankartoffeln</p>
+              <p class="dish__price">38 €</p>
+            </li>
+            <li class="dish">
+              <p class="dish__name">Entenbrust</p>
+              <p class="dish__desc">Sauce Bigarade, Petersilienwurzel, Orange</p>
+              <p class="dish__price">36 €</p>
+            </li>
+            <li class="dish">
+              <p class="dish__name">Rinderfilet</p>
+              <p class="dish__desc">Sauce Bordelaise, Pommes Anna, Schalotten-Confit</p>
+              <p class="dish__price">44 €</p>
+            </li>
+            <li class="dish">
+              <p class="dish__name">Coq au Vin</p>
+              <p class="dish__desc">Maishähnchen in Burgunder geschmort, Speck, Champignons, Perlzwiebeln</p>
+              <p class="dish__price">32 €</p>
+            </li>
+            <li class="dish">
+              <p class="dish__name">Gnocchi à la Parisienne</p>
+              <p class="dish__desc">Waldpilze, Bergkäse, Kerbel · vegetarisch</p>
+              <p class="dish__price">27 €</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="menu__group reveal">
+          <h3 class="menu__heading">Desserts</h3>
+          <ul class="menu__list">
+            <li class="dish">
+              <p class="dish__name">Crème brûlée</p>
+              <p class="dish__desc">Tahiti-Vanille</p>
+              <p class="dish__price">12 €</p>
+            </li>
+            <li class="dish">
+              <p class="dish__name">Tarte Tatin</p>
+              <p class="dish__desc">Karamellisierter Apfel, Calvados-Sahne</p>
+              <p class="dish__price">13 €</p>
+            </li>
+            <li class="dish">
+              <p class="dish__name">Schokoladensoufflé</p>
+              <p class="dish__desc">Grand-Marnier-Eis · Zubereitungszeit 20 Minuten</p>
+              <p class="dish__price">15 €</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="menu__group reveal">
+          <h3 class="menu__heading">Weine</h3>
+          <p class="menu__note">Preise für 0,1 l im Glas und für die Flasche (0,75 l)</p>
+          <ul class="menu__list">
+            <li class="dish">
+              <p class="dish__name">Champagne Brut Réserve</p>
+              <p class="dish__desc">Champagne · Chardonnay, Pinot Noir, Pinot Meunier</p>
+              <p class="dish__price">Glas 15 € · Flasche 82 €</p>
+            </li>
+            <li class="dish">
+              <p class="dish__name">Sancerre 2022</p>
+              <p class="dish__desc">Loire · Sauvignon Blanc</p>
+              <p class="dish__price">Glas 11 € · Flasche 58 €</p>
+            </li>
+            <li class="dish">
+              <p class="dish__name">Chablis Premier Cru 2021</p>
+              <p class="dish__desc">Burgund · Chardonnay</p>
+              <p class="dish__price">Glas 14 € · Flasche 74 €</p>
+            </li>
+            <li class="dish">
+              <p class="dish__name">Côtes de Provence Rosé 2023</p>
+              <p class="dish__desc">Provence · Grenache, Cinsault</p>
+              <p class="dish__price">Glas 9 € · Flasche 46 €</p>
+            </li>
+            <li class="dish">
+              <p class="dish__name">Gevrey-Chambertin 2021</p>
+              <p class="dish__desc">Burgund · Pinot Noir</p>
+              <p class="dish__price">Glas 18 € · Flasche 96 €</p>
+            </li>
+            <li class="dish">
+              <p class="dish__name">Saint-Émilion Grand Cru 2019</p>
+              <p class="dish__desc">Bordeaux · Merlot, Cabernet Franc</p>
+              <p class="dish__price">Glas 16 € · Flasche 88 €</p>
+            </li>
+          </ul>
+        </div>
+
+        <p class="menu__footnote reveal">Informationen zu Allergenen und Zusatzstoffen erhalten Sie bei unserem Service.</p>
+        <p class="menu__cta reveal"><a class="button" href="#reservierung">Tisch reservieren</a></p>
+      </div>
+    </section>
+
+    <!-- GALERIE -->
+    <section class="section gallery" id="galerie" aria-labelledby="galerie-titel">
+      <div class="container">
+        <header class="section__head reveal">
+          <h2 id="galerie-titel">Galerie</h2>
+        </header>
+        <ul class="gallery__grid">
+          <li class="gallery__item gallery__item--wide reveal">
+            <div class="media media--landscape">
+              <img src="bilder/galerie-speisesaal.jpg" alt="Speisesaal mit runden, weiß eingedeckten Tischen, Weingläsern und Tischleuchten" width="1800" height="1200" loading="lazy">
+            </div>
+          </li>
+          <li class="gallery__item gallery__item--tall reveal">
+            <div class="media media--portrait">
+              <img src="bilder/galerie-jakobsmuschel.jpg" alt="Gebratene Jakobsmuscheln in der Schale auf hellen Kieseln, ein Koch gibt Kräuterbutter darüber" width="1200" height="1500" loading="lazy">
+            </div>
+          </li>
+          <li class="gallery__item reveal">
+            <div class="media media--square">
+              <img src="bilder/galerie-weinbar.jpg" alt="Bartresen vor einem beleuchteten Regal mit Flaschen" width="1200" height="1200" loading="lazy">
+            </div>
+          </li>
+          <li class="gallery__item reveal">
+            <div class="media media--square">
+              <img src="bilder/galerie-weinglas.jpg" alt="Rotwein wird in ein bauchiges Glas eingeschenkt, dunkler Hintergrund" width="1200" height="1200" loading="lazy">
+            </div>
+          </li>
+          <li class="gallery__item reveal">
+            <div class="media media--square">
+              <img src="bilder/galerie-dessert.jpg" alt="Crème brûlée mit Minzblatt auf einer blauen Serviette" width="1200" height="1200" loading="lazy">
+            </div>
+          </li>
+          <li class="gallery__item gallery__item--wide reveal">
+            <div class="media media--landscape">
+              <img src="bilder/galerie-separee.jpg" alt="Separater Raum mit langer Holztafel, Polsterstühlen und Deckenleuchte" width="1800" height="1200" loading="lazy">
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ÖFFNUNGSZEITEN -->
+    <section class="section hours" id="oeffnungszeiten" aria-labelledby="oeffnungszeiten-titel">
+      <div class="container container--narrow">
+        <header class="section__head reveal">
+          <h2 id="oeffnungszeiten-titel">Öffnungszeiten</h2>
+        </header>
+        <div class="hours__grid reveal">
+          <div class="hours__block">
+            <h3 class="hours__heading">Restaurant</h3>
+            <dl class="hours__list">
+              <div><dt>Dienstag bis Donnerstag</dt><dd>18:00 – 23:00 Uhr</dd></div>
+              <div><dt>Freitag und Samstag</dt><dd>18:00 – 24:00 Uhr</dd></div>
+              <div><dt>Sonntag und Montag</dt><dd>Ruhetag</dd></div>
+            </dl>
+            <p class="hours__note">Letzte Bestellung aus der Küche um 21:30 Uhr</p>
+          </div>
+          <div class="hours__block">
+            <h3 class="hours__heading">Weinbar</h3>
+            <dl class="hours__list">
+              <div><dt>Dienstag bis Samstag</dt><dd>ab 17:00 Uhr</dd></div>
+              <div><dt>Sonntag und Montag</dt><dd>Ruhetag</dd></div>
+            </dl>
+            <p class="hours__note">An der Weinbar ist keine Reservierung nötig</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANFAHRT -->
+    <section class="section directions" id="anfahrt" aria-labelledby="anfahrt-titel">
+      <div class="container directions__grid">
+        <div class="directions__text reveal">
+          <h2 id="anfahrt-titel">Anfahrt</h2>
+          <address class="directions__address">
+            Noctelle<br>
+            Musterstraße 1<br>
+            12345 Musterstadt<br>
+            Telefon <a href="tel:+493023125000">030 23125 000</a>
+          </address>
+          <h3 class="directions__heading">Mit Bus und Bahn</h3>
+          <p>Haltestelle Musterplatz, von dort etwa drei Minuten zu Fuß.</p>
+          <h3 class="directions__heading">Mit dem Auto</h3>
+          <p>Öffentliches Parkhaus am Musterplatz, rund 200 Meter entfernt. Vor dem Haus gibt es keine Parkplätze.</p>
+          <h3 class="directions__heading">Barrierefreiheit</h3>
+          <p>Der Eingang ist ebenerdig, Speisesaal und Toiletten sind ohne Stufen erreichbar.</p>
+        </div>
+        <figure class="directions__figure reveal">
+          <div class="media media--portrait">
+            <img src="bilder/anfahrt-eingang.jpg" alt="Geöffnete Eingangstür mit Blick in den beleuchteten Gastraum, Pflanzen neben dem Eingang" width="1200" height="1500" loading="lazy">
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- RESERVIERUNG -->
+    <section class="section reservation" id="reservierung" aria-labelledby="reservierung-titel">
+      <div class="container container--form">
+        <header class="section__head reveal">
+          <h2 id="reservierung-titel">Tisch reservieren</h2>
+          <p class="section__intro">Wir bestätigen Ihre Anfrage innerhalb von 24 Stunden per E-Mail. Für kurzfristige Reservierungen und Gruppen ab neun Personen rufen Sie uns bitte an: <a href="tel:+493023125000">030 23125 000</a>.</p>
+        </header>
+
+        <form class="form reveal" id="reservierungsformular" method="post" action="#reservierung" novalidate
+          data-closed-days="0,1">
+          <p class="form__hint">Pflichtfelder sind mit * gekennzeichnet.</p>
+
+          <div class="form__row form__row--3">
+            <div class="field">
+              <label for="datum">Datum *</label>
+              <input id="datum" name="datum" type="date" required
+                aria-describedby="datum-hinweis datum-fehler"
+                data-error-missing="Bitte wählen Sie ein Datum."
+                data-error-past="Bitte wählen Sie ein Datum ab heute."
+                data-error-closed="Sonntags und montags ist das Restaurant geschlossen.">
+              <p class="field__hint" id="datum-hinweis">Dienstag bis Samstag</p>
+              <p class="field__error" id="datum-fehler" hidden></p>
+            </div>
+            <div class="field">
+              <label for="uhrzeit">Uhrzeit *</label>
+              <select id="uhrzeit" name="uhrzeit" required aria-describedby="uhrzeit-fehler"
+                data-error-missing="Bitte wählen Sie eine Uhrzeit.">
+                <option value="">Bitte wählen</option>
+                <option>18:00</option>
+                <option>18:30</option>
+                <option>19:00</option>
+                <option>19:30</option>
+                <option>20:00</option>
+                <option>20:30</option>
+                <option>21:00</option>
+                <option>21:30</option>
+              </select>
+              <p class="field__error" id="uhrzeit-fehler" hidden></p>
+            </div>
+            <div class="field">
+              <label for="personen">Personen *</label>
+              <select id="personen" name="personen" required aria-describedby="personen-fehler"
+                data-error-missing="Bitte wählen Sie die Anzahl der Personen.">
+                <option value="">Bitte wählen</option>
+                <option>1</option>
+                <option selected>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+                <option>7</option>
+                <option>8</option>
+              </select>
+              <p class="field__error" id="personen-fehler" hidden></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="name">Name *</label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-fehler"
+              data-error-missing="Bitte geben Sie Ihren Namen an.">
+            <p class="field__error" id="name-fehler" hidden></p>
+          </div>
+
+          <div class="form__row form__row--2">
+            <div class="field">
+              <label for="email">E-Mail *</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-fehler"
+                data-error-missing="Bitte geben Sie Ihre E-Mail-Adresse an."
+                data-error-invalid="Bitte prüfen Sie die E-Mail-Adresse, zum Beispiel name@beispiel.de.">
+              <p class="field__error" id="email-fehler" hidden></p>
+            </div>
+            <div class="field">
+              <label for="telefon">Telefon</label>
+              <input id="telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="telefon-hinweis">
+              <p class="field__hint" id="telefon-hinweis">Für Rückfragen am Reservierungstag</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="anmerkungen">Anmerkungen</label>
+            <textarea id="anmerkungen" name="anmerkungen" rows="4" aria-describedby="anmerkungen-hinweis"></textarea>
+            <p class="field__hint" id="anmerkungen-hinweis">Zum Beispiel Allergien, Anlass oder Wunsch nach dem separaten Raum</p>
+          </div>
+
+          <div class="field field--check">
+            <input id="datenschutz" name="datenschutz" type="checkbox" required aria-describedby="datenschutz-fehler"
+              data-error-missing="Bitte bestätigen Sie die Datenschutzhinweise.">
+            <label for="datenschutz">Ich habe die <a href="#datenschutz-text">Datenschutzhinweise</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Reservierung verwendet werden. *</label>
+            <p class="field__error" id="datenschutz-fehler" hidden></p>
+          </div>
+
+          <div class="form__actions">
+            <button class="button" type="submit">Tisch reservieren</button>
+          </div>
+
+          <div class="form__status" role="status" aria-live="polite" tabindex="-1"></div>
+          <template id="formular-demo-meldung">
+            <p class="form__success-title">Vielen Dank für Ihre Anfrage.</p>
+            <p>Dies ist eine Demo-Website: Ihre Angaben wurden nicht versendet und nicht gespeichert.</p>
+          </template>
+          <template id="formular-fehler-meldung">
+            <p>Bitte prüfen Sie die markierten Felder.</p>
+          </template>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__block">
+          <p class="footer__wordmark">Noctelle</p>
+          <p>Musterstraße 1<br>12345 Musterstadt</p>
+          <p><a href="tel:+493023125000">030 23125 000</a></p>
+        </div>
+        <div class="footer__block">
+          <p class="footer__label">Restaurant</p>
+          <p>Di – Do 18:00 – 23:00 Uhr<br>Fr – Sa 18:00 – 24:00 Uhr<br>So – Mo Ruhetag</p>
+        </div>
+        <div class="footer__block footer__block--cta">
+          <a class="button" href="#reservierung">Tisch reservieren</a>
+        </div>
+      </div>
+
+      <div class="footer__legal">
+        <details class="legal" id="impressum">
+          <summary>Impressum</summary>
+          <div class="legal__body">
+            <p>Angaben gemäß § 5 DDG</p>
+            <p>Noctelle (erfundener Demo-Betrieb)<br>Musterstraße 1<br>12345 Musterstadt</p>
+            <p>Vertreten durch: [Name der Inhaberin oder des Inhabers]</p>
+            <p>Telefon: 030 23125 000<br>E-Mail: [E-Mail-Adresse]</p>
+            <p>Umsatzsteuer-Identifikationsnummer: [USt-IdNr.]</p>
+            <p>Gestaltung und Umsetzung: Jelkdigital</p>
+          </div>
+        </details>
+        <details class="legal" id="datenschutz-text">
+          <summary>Datenschutz</summary>
+          <div class="legal__body">
+            <p>Diese Demo-Website setzt keine Cookies, bindet keine externen Dienste ein und lädt Schriften vom eigenen Server.</p>
+            <p>Das Reservierungsformular versendet und speichert keine Daten. Ihre Eingaben verbleiben in Ihrem Browser und werden beim Verlassen der Seite verworfen.</p>
+            <p>Beim Aufruf der Seite verarbeitet der Webserver technisch notwendige Daten wie IP-Adresse und Zeitpunkt des Abrufs. Die vollständige Datenschutzerklärung wird mit den Angaben des Betriebs ergänzt.</p>
+          </div>
+        </details>
+      </div>
+
+      <p class="footer__demo">Demo-Website von Jelkdigital. Der gezeigte Betrieb ist erfunden.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
