@@ -6,5 +6,6 @@
 - Impressum und Datenschutz stehen in `index.html` (Hosting: GitHub Pages, Domain + Mail: Variomedia).
 - Beispiele (Reiter im Abschnitt „Beispiele“): Elegant, Gemütlich, Traditionell, Frech, Klar. Liste im Script von `index.html` (`BEISPIELE`); ein Eintrag mit `datei: ""` zeigt „folgt in Kürze“.
   - Elegant = `beispiele/elegant/` (Noctelle, eigene Schriften und Bilder, Bildnachweis in `bilder/BILDNACHWEIS.md`).
+  - Gemütlich = `beispiele/gemuetlich/` (Café Milchmond, Stil „Gemütlich“, eigene Schriften und Bilder, Bildnachweis in `bilder/BILDNACHWEIS.md`; Bilder mit `-klein.jpg` sind Handy-Fassungen).
   - Die früheren Beispiele (Café Morgenrot, Trattoria Lume, Saison) wurden im Dezember 2026 gelöscht; sie stehen noch in der Git-Historie.
   - Die schwebenden Screenshots im Startbereich (`bilder/vorschau-elegant-*.jpg`) zeigen Noctelle; bei Änderungen am Beispiel neu aufnehmen.

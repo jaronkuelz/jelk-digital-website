@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Café Milchmond – Frühstück, Kuchen und Kaffee in Musterstadt</title>
+  <meta name="description" content="Café Milchmond in der Musterstraße 1: Frühstück, hausgemachte Kuchen und Kaffee. Öffnungszeiten, Speisekarte und Anfahrt.">
+  <meta name="robots" content="noindex, nofollow">
+  <script src="/passwort.js"></script>
+  <meta name="theme-color" content="#E8EDE0">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/fraunces-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body
+  data-placeholder-label="Bild fehlt – Motiv:"
+  data-menu-open-label="Menü"
+  data-menu-close-label="Schließen">
+
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="wordmark" href="#start" aria-label="Café Milchmond, zum Seitenanfang">
+        <svg class="wordmark__mond" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M21.5 4.2A12 12 0 1 0 27.8 21 9.6 9.6 0 0 1 21.5 4.2Z"/>
+        </svg>
+        <span>Café Milchmond</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation">
+        <span class="nav-toggle__icon" aria-hidden="true"></span>
+        <span class="nav-toggle__label">Menü</span>
+      </button>
+
+      <nav id="hauptnavigation" class="site-nav" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="#ueber-uns">Über uns</a></li>
+          <li><a href="#speisekarte">Speisekarte</a></li>
+          <li><a href="#galerie">Galerie</a></li>
+          <li><a href="#oeffnungszeiten">Öffnungszeiten</a></li>
+          <li><a href="#anfahrt">Anfahrt</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+
+    <!-- Startbereich -->
+    <section id="start" class="hero" aria-labelledby="hero-titel">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1 id="hero-titel">Café Milchmond</h1>
+          <p class="hero__lead">Frühstück bis in den Nachmittag, Kuchen aus der eigenen Backstube und Kaffee aus der Siebträgermaschine. In der Musterstraße 1, mitten in Musterstadt.</p>
+
+          <!-- Öffnungsstatus: wird aus der Tabelle „Öffnungszeiten“ berechnet. Platzhalter {start}, {ende}, {tag}, {wochentag}, {fruehstueck} -->
+          <p class="status" id="oeffnungsstatus"
+             data-text-open="Jetzt geöffnet, bis {ende} Uhr"
+             data-text-later="Heute ab {start} Uhr geöffnet"
+             data-text-closed="Jetzt geschlossen. Wieder geöffnet {tag} ab {start} Uhr"
+             data-text-tomorrow="morgen"
+             data-text-weekday="am {wochentag}"
+             data-text-breakfast=" · Frühstück bis {fruehstueck} Uhr"
+             data-text-breakfast-over=" · Frühstück heute vorbei">
+            <span class="status__punkt" aria-hidden="true"></span>
+            <span class="status__text">Dienstag bis Sonntag geöffnet</span>
+          </p>
+
+          <div class="hero__actions">
+            <a class="button" href="#anfahrt">Besuchen Sie uns</a>
+            <a class="text-link" href="#speisekarte">Zur Speisekarte</a>
+          </div>
+        </div>
+
+        <figure class="hero__bild media media--hero">
+          <img src="bilder/hero.jpg" width="1200" height="1500"
+               srcset="bilder/hero-klein.jpg 800w, bilder/hero.jpg 1200w" sizes="(min-width: 1240px) 560px, (min-width: 768px) 46vw, 100vw"
+               alt="Fensterplatz mit Holztisch: ein Stück Käsekuchen, zwei Gläser Kaffee mit Milchschaum, Besteck im Kupferbecher"
+               fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Über uns -->
+    <section id="ueber-uns" class="section" aria-labelledby="ueber-uns-titel">
+      <div class="container split">
+        <div class="split__text prose">
+          <h2 id="ueber-uns-titel">Über uns</h2>
+          <p>Im Milchmond wird jeden Morgen ab sechs Uhr gebacken. Was am Vormittag aus dem Ofen kommt, steht mittags in der Theke: Streuselkuchen, Käsekuchen, Zimtschnecken und was die Saison hergibt.</p>
+          <p>Das Café hat 34 Plätze, eine kleine Spielecke und zwei Kinderstühle. Ganze Kuchen backen wir auf Vorbestellung, alle Kuchen gibt es auch zum Mitnehmen.</p>
+          <ul class="fakten">
+            <li>Frühstück dienstags bis freitags bis 14 Uhr, am Wochenende bis 15 Uhr</li>
+            <li>Kuchen ab 11 Uhr, solange der Vorrat reicht</li>
+            <li>Kaffee aus einer kleinen Rösterei in der Region</li>
+          </ul>
+        </div>
+        <figure class="split__bild media media--landscape">
+          <img src="bilder/ueber-uns.jpg" width="1500" height="1125" loading="lazy"
+               srcset="bilder/ueber-uns-klein.jpg 800w, bilder/ueber-uns.jpg 1500w" sizes="(min-width: 1240px) 560px, (min-width: 768px) 46vw, 100vw"
+               alt="Hände kneten Teig auf einer bemehlten Arbeitsfläche, daneben ein Nudelholz">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Speisekarte -->
+    <section id="speisekarte" class="section section--tint" aria-labelledby="speisekarte-titel">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="speisekarte-titel">Speisekarte</h2>
+          <p>Preise in Euro, inklusive Mehrwertsteuer. Fragen zu Allergenen beantworten wir Ihnen gern am Tresen.</p>
+          <nav class="karten-nav" aria-label="Bereiche der Speisekarte">
+            <a href="#fruehstueck">Frühstück</a>
+            <a href="#kuchen">Kuchen</a>
+            <a href="#getraenke">Getränke</a>
+          </nav>
+        </div>
+
+        <div class="menu-group" id="fruehstueck">
+          <h3>Frühstück</h3>
+          <ul class="card-grid">
+            <li class="card">
+              <figure class="media media--card"><img src="bilder/fruehstueck-milchmond.jpg" width="900" height="675" loading="lazy" alt="Frühstücksteller mit Brot, Butter, Marmelade, Käse und einem gekochten Ei im Eierbecher"></figure>
+              <div class="card__body">
+                <h4 class="card__titel">Milchmond-Frühstück</h4>
+                <p class="card__text">Sauerteigbrot und Brötchen, Butter, hausgemachte Marmelade, Bergkäse, gekochtes Ei, kleiner Orangensaft</p>
+                <p class="card__preis"><span class="visually-hidden">Preis: </span>14,50 €</p>
+              </div>
+            </li>
+            <li class="card">
+              <figure class="media media--card"><img src="bilder/fruehstueck-haferbrei.jpg" width="900" height="675" loading="lazy" alt="Schale Haferbrei mit Banane, Birne, Beeren und Nussmus"></figure>
+              <div class="card__body">
+                <h4 class="card__titel">Haferbrei mit Obst</h4>
+                <p class="card__text">Mit Hafermilch gekocht, mit karamellisierter Banane, Birne, Beeren und Mandelmus</p>
+                <p class="card__preis"><span class="visually-hidden">Preis: </span>8,90 €</p>
+              </div>
+            </li>
+            <li class="card">
+              <figure class="media media--card"><img src="bilder/fruehstueck-ruehrei.jpg" width="900" height="675" loading="lazy" alt="Teller Rührei mit Schnittlauch, daneben geröstete Brotscheiben"></figure>
+              <div class="card__body">
+                <h4 class="card__titel">Rührei auf Sauerteigbrot</h4>
+                <p class="card__text">Drei Eier aus Freilandhaltung, Schnittlauch, geröstetes Sauerteigbrot</p>
+                <p class="card__preis"><span class="visually-hidden">Preis: </span>10,50 €</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="menu-group" id="kuchen">
+          <h3>Kuchen</h3>
+          <ul class="card-grid">
+            <li class="card">
+              <figure class="media media--card"><img src="bilder/kuchen-apfelstreusel.jpg" width="900" height="675" loading="lazy" alt="Stück Apfelstreuselkuchen auf einem weißen Teller mit Kuchengabel"></figure>
+              <div class="card__body">
+                <h4 class="card__titel">Apfelstreusel</h4>
+                <p class="card__text">Hefeteig, säuerliche Äpfel, Butterstreusel</p>
+                <p class="card__preis"><span class="visually-hidden">Preis: </span>4,20 €</p>
+              </div>
+            </li>
+            <li class="card">
+              <figure class="media media--card"><img src="bilder/kuchen-kaesekuchen.jpg" width="900" height="675" loading="lazy" alt="Stück Käsekuchen mit gebräunter Oberfläche auf einem grünen Teller"></figure>
+              <div class="card__body">
+                <h4 class="card__titel">Käsekuchen</h4>
+                <p class="card__text">Mit Quark, ohne Boden, außen gebräunt</p>
+                <p class="card__preis"><span class="visually-hidden">Preis: </span>4,50 €</p>
+              </div>
+            </li>
+            <li class="card">
+              <figure class="media media--card"><img src="bilder/kuchen-schokolade.jpg" width="900" height="675" loading="lazy" alt="Angeschnittener Schokoladenkuchen mit Glasur auf einem Teller"></figure>
+              <div class="card__body">
+                <h4 class="card__titel">Schokoladenkuchen</h4>
+                <p class="card__text">Saftig, mit Zartbitterglasur</p>
+                <p class="card__preis"><span class="visually-hidden">Preis: </span>4,50 €</p>
+              </div>
+            </li>
+            <li class="card">
+              <figure class="media media--card"><img src="bilder/kuchen-zitrone.jpg" width="900" height="675" loading="lazy" alt="Angeschnittener Zitronenkuchen auf Backpapier mit Zitronenscheiben"></figure>
+              <div class="card__body">
+                <h4 class="card__titel">Zitronenkuchen</h4>
+                <p class="card__text">Rührkuchen mit Zitronensirup</p>
+                <p class="card__preis"><span class="visually-hidden">Preis: </span>3,90 €</p>
+              </div>
+            </li>
+            <li class="card">
+              <figure class="media media--card"><img src="bilder/kuchen-karotte.jpg" width="900" height="675" loading="lazy" alt="Stück Karottenkuchen mit drei Lagen Frischkäsecreme und einer Walnuss obenauf"></figure>
+              <div class="card__body">
+                <h4 class="card__titel">Karottenkuchen</h4>
+                <p class="card__text">Mit Walnüssen und Frischkäsecreme</p>
+                <p class="card__preis"><span class="visually-hidden">Preis: </span>4,50 €</p>
+              </div>
+            </li>
+            <li class="card">
+              <figure class="media media--card"><img src="bilder/kuchen-zimtschnecke.jpg" width="900" height="675" loading="lazy" alt="Zimtschnecken mit Zuckerguss auf einem Kuchengitter"></figure>
+              <div class="card__body">
+                <h4 class="card__titel">Zimtschnecke</h4>
+                <p class="card__text">Hefeteig, Zimtbutter, Zuckerguss</p>
+                <p class="card__preis"><span class="visually-hidden">Preis: </span>3,60 €</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="menu-group" id="getraenke">
+          <h3>Getränke</h3>
+          <ul class="card-grid">
+            <li class="card">
+              <figure class="media media--card"><img src="bilder/getraenk-cappuccino.jpg" width="900" height="675" loading="lazy" alt="Cappuccino mit Milchschaummuster, von oben"></figure>
+              <div class="card__body">
+                <h4 class="card__titel">Cappuccino</h4>
+                <p class="card__text">Doppelter Espresso, aufgeschäumte Milch, auch mit Hafermilch</p>
+                <p class="card__preis"><span class="visually-hidden">Preis: </span>3,60 €</p>
+              </div>
+            </li>
+            <li class="card">
+              <figure class="media media--card"><img src="bilder/getraenk-milchkaffee.jpg" width="900" height="675" loading="lazy" alt="Milchkaffee im doppelwandigen Glas auf einem Holztisch"></figure>
+              <div class="card__body">
+                <h4 class="card__titel">Milchkaffee</h4>
+                <p class="card__text">Großer Kaffee mit viel warmer Milch</p>
+                <p class="card__preis"><span class="visually-hidden">Preis: </span>3,90 €</p>
+              </div>
+            </li>
+            <li class="card">
+              <figure class="media media--card"><img src="bilder/getraenk-espresso.jpg" width="900" height="675" loading="lazy" alt="Espresso in einer weißen Tasse mit Untertasse"></figure>
+              <div class="card__body">
+                <h4 class="card__titel">Espresso</h4>
+                <p class="card__text">Einfach oder doppelt</p>
+                <p class="card__preis"><span class="visually-hidden">Preis: </span>2,40 €</p>
+              </div>
+            </li>
+            <li class="card">
+              <figure class="media media--card"><img src="bilder/getraenk-latte-macchiato.jpg" width="900" height="675" loading="lazy" alt="Latte macchiato im Henkelglas mit Strohhalm auf einem Holztisch"></figure>
+              <div class="card__body">
+                <h4 class="card__titel">Latte macchiato</h4>
+                <p class="card__text">Im hohen Glas, auch mit Hafermilch</p>
+                <p class="card__preis"><span class="visually-hidden">Preis: </span>4,10 €</p>
+              </div>
+            </li>
+            <li class="card">
+              <figure class="media media--card"><img src="bilder/getraenk-kakao.jpg" width="900" height="675" loading="lazy" alt="Heiße Schokolade wird aus einem Kännchen in eine weiße Tasse gegossen"></figure>
+              <div class="card__body">
+                <h4 class="card__titel">Heiße Schokolade</h4>
+                <p class="card__text">Mit geschmolzener Zartbitterschokolade und Milch</p>
+                <p class="card__preis"><span class="visually-hidden">Preis: </span>3,80 €</p>
+              </div>
+            </li>
+            <li class="card">
+              <figure class="media media--card"><img src="bilder/getraenk-minztee.jpg" width="900" height="675" loading="lazy" alt="Glastasse mit frischen Minzblättern in heißem Wasser"></figure>
+              <div class="card__body">
+                <h4 class="card__titel">Frischer Minztee</h4>
+                <p class="card__text">Frische Minze, auf Wunsch mit Honig</p>
+                <p class="card__preis"><span class="visually-hidden">Preis: </span>3,20 €</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Abschluss der Speisekarte: Statustext kommt aus der Tabelle „Öffnungszeiten“ -->
+        <div class="karte-ende">
+          <p><span data-status-kopie>Dienstag bis Sonntag geöffnet</span>
+            <span class="karte-ende__ort">Musterstraße 1, 12345 Musterstadt</span></p>
+          <a class="button" href="#anfahrt">Besuchen Sie uns</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galerie -->
+    <section id="galerie" class="section" aria-labelledby="galerie-titel">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="galerie-titel">Galerie</h2>
+          <p>Gastraum, Backstube und ein paar Dinge, die bei uns auf den Tisch kommen.</p>
+        </div>
+        <!-- Bilder: jeweils große Datei (src) und optional eine kleine Fassung „-klein“ fürs Handy (srcset). Fehlt die kleine, lädt automatisch die große. -->
+        <ul class="gallery">
+          <li class="gallery__item">
+            <figure class="media media--fill"><img src="bilder/galerie-gastraum.jpg" srcset="bilder/galerie-gastraum-klein.jpg 640w, bilder/galerie-gastraum.jpg 1200w" sizes="(min-width: 1240px) 390px, (min-width: 768px) 33vw, 50vw" width="1200" height="1500" loading="lazy" alt="Heller Gastraum mit Sitzbank, runden Holztischen und Kugelleuchten"></figure>
+          </li>
+          <li class="gallery__item">
+            <figure class="media media--fill"><img src="bilder/galerie-backblech.jpg" srcset="bilder/galerie-backblech-klein.jpg 960w, bilder/galerie-backblech.jpg 1800w" sizes="(min-width: 1240px) 780px, (min-width: 768px) 66vw, 100vw" width="1800" height="1200" loading="lazy" alt="Blech mit frisch gebackenen Zimtschnecken"></figure>
+          </li>
+          <li class="gallery__item">
+            <figure class="media media--fill"><img src="bilder/galerie-kaffeetisch.jpg" srcset="bilder/galerie-kaffeetisch-klein.jpg 640w, bilder/galerie-kaffeetisch.jpg 1200w" sizes="(min-width: 1240px) 390px, (min-width: 768px) 33vw, 50vw" width="1200" height="1200" loading="lazy" alt="Holztisch von oben: Beerenkuchen mit Sahne, Cappuccino und ein Strauß Trockenblumen"></figure>
+          </li>
+          <li class="gallery__item">
+            <figure class="media media--fill"><img src="bilder/galerie-ofen.jpg" srcset="bilder/galerie-ofen-klein.jpg 640w, bilder/galerie-ofen.jpg 1200w" sizes="(min-width: 1240px) 390px, (min-width: 768px) 33vw, 50vw" width="1200" height="1200" loading="lazy" alt="Muffins werden mit Ofenhandschuh aus dem Backofen geholt"></figure>
+          </li>
+          <li class="gallery__item">
+            <figure class="media media--fill"><img src="bilder/galerie-apfelkuchen.jpg" srcset="bilder/galerie-apfelkuchen-klein.jpg 960w, bilder/galerie-apfelkuchen.jpg 1800w" sizes="(min-width: 1240px) 780px, (min-width: 768px) 66vw, 100vw" width="1800" height="1200" loading="lazy" alt="Apfelkuchen auf Backpapier, daneben Äpfel und ein Fliederzweig"></figure>
+          </li>
+          <li class="gallery__item">
+            <figure class="media media--fill"><img src="bilder/galerie-fensterplatz.jpg" srcset="bilder/galerie-fensterplatz-klein.jpg 640w, bilder/galerie-fensterplatz.jpg 1200w" sizes="(min-width: 1240px) 390px, (min-width: 768px) 33vw, 50vw" width="1200" height="1200" loading="lazy" alt="Holzstühle und kleine Tische an einer Fensterfront, Sonnenlicht fällt auf die Sitzflächen"></figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Öffnungszeiten -->
+    <section id="oeffnungszeiten" class="section section--tint" aria-labelledby="oeffnungszeiten-titel">
+      <div class="container split split--info">
+        <div class="prose">
+          <h2 id="oeffnungszeiten-titel">Öffnungszeiten</h2>
+          <p>Frühstück servieren wir dienstags bis freitags bis 14 Uhr, samstags und sonntags bis 15 Uhr. An Feiertagen haben wir wie sonntags geöffnet.</p>
+          <p>Für Gruppen ab acht Personen rufen Sie bitte vorher kurz an: <a class="tel" href="tel:+493023125000">030 23125 000</a>.</p>
+        </div>
+
+        <div class="info-card">
+          <!-- data-day: 0 = Sonntag, 1 = Montag … 6 = Samstag. Ruhetag: data-open leer lassen. data-breakfast: Ende der Frühstückszeit (leer = kein Hinweis) -->
+          <table class="hours" id="oeffnungszeiten-tabelle" data-text-today="heute">
+            <caption class="visually-hidden">Öffnungszeiten nach Wochentag</caption>
+            <tbody>
+              <tr data-day="1" data-open="" data-close="" data-breakfast=""><th scope="row">Montag</th><td>Ruhetag</td></tr>
+              <tr data-day="2" data-open="08:00" data-close="18:00" data-breakfast="14:00"><th scope="row">Dienstag</th><td>8–18 Uhr</td></tr>
+              <tr data-day="3" data-open="08:00" data-close="18:00" data-breakfast="14:00"><th scope="row">Mittwoch</th><td>8–18 Uhr</td></tr>
+              <tr data-day="4" data-open="08:00" data-close="18:00" data-breakfast="14:00"><th scope="row">Donnerstag</th><td>8–18 Uhr</td></tr>
+              <tr data-day="5" data-open="08:00" data-close="18:00" data-breakfast="14:00"><th scope="row">Freitag</th><td>8–18 Uhr</td></tr>
+              <tr data-day="6" data-open="09:00" data-close="18:00" data-breakfast="15:00"><th scope="row">Samstag</th><td>9–18 Uhr</td></tr>
+              <tr data-day="0" data-open="09:00" data-close="17:00" data-breakfast="15:00"><th scope="row">Sonntag</th><td>9–17 Uhr</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Anfahrt -->
+    <section id="anfahrt" class="section" aria-labelledby="anfahrt-titel">
+      <div class="container split split--info">
+        <div class="prose">
+          <h2 id="anfahrt-titel">Anfahrt</h2>
+          <address class="adresse">
+            Café Milchmond<br>
+            Musterstraße 1<br>
+            12345 Musterstadt
+          </address>
+          <p class="anfahrt__heute" data-status-kopie>Dienstag bis Sonntag geöffnet</p>
+          <dl class="wege">
+            <div>
+              <dt>Bus</dt>
+              <dd>Linie 12 bis Haltestelle Musterplatz, von dort drei Minuten zu Fuß</dd>
+            </div>
+            <div>
+              <dt>Fahrrad</dt>
+              <dd>Fahrradbügel direkt vor dem Eingang</dd>
+            </div>
+            <div>
+              <dt>Auto</dt>
+              <dd>Parkplätze am Musterplatz, die ersten 30 Minuten kostenlos</dd>
+            </div>
+            <div>
+              <dt>Kinderwagen und Rollstuhl</dt>
+              <dd>Stufenloser Eingang, Toilette im Erdgeschoss. Drinnen gibt es eine Spielecke und zwei Kinderstühle.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="map info-card">
+          <svg viewBox="0 0 480 360" role="img" aria-labelledby="karte-titel karte-text">
+            <title id="karte-titel">Lageskizze</title>
+            <desc id="karte-text">Das Café liegt an der Musterstraße, Ecke Lindenweg. Die Bushaltestelle Musterplatz liegt auf der anderen Seite des Lindenwegs an der Musterstraße, der Parkplatz am Musterplatz gegenüber dem Café.</desc>
+            <rect class="map__grund" width="480" height="360" rx="0"/>
+            <rect class="map__block" x="24" y="24" width="168" height="112" rx="14"/>
+            <rect class="map__park" x="236" y="24" width="220" height="112" rx="14"/>
+            <rect class="map__block" x="24" y="196" width="168" height="140" rx="14"/>
+            <rect class="map__block" x="236" y="196" width="220" height="140" rx="14"/>
+            <path class="map__strasse" d="M0 166H480"/>
+            <path class="map__strasse" d="M214 0V360"/>
+            <text class="map__label" x="300" y="160">Musterstraße</text>
+            <text class="map__label" x="206" y="290" transform="rotate(-90 206 290)">Lindenweg</text>
+            <text class="map__label map__label--park" x="346" y="74" text-anchor="middle">Musterplatz</text>
+            <text class="map__label map__label--klein" x="346" y="94" text-anchor="middle">Parkplatz</text>
+            <g class="map__haltestelle" transform="translate(150 152)">
+              <rect x="-14" y="-14" width="28" height="28" rx="8"/>
+              <text x="0" y="5" text-anchor="middle">H</text>
+            </g>
+            <text class="map__label map__label--klein" x="150" y="128" text-anchor="middle">Bus 12</text>
+            <g class="map__cafe" transform="translate(258 222)">
+              <circle r="22"/>
+              <path d="M3.5-11.5A10 10 0 1 0 9 3.5 8 8 0 0 1 3.5-11.5Z"/>
+            </g>
+            <text class="map__label map__label--cafe" x="286" y="228">Café Milchmond</text>
+          </svg>
+          <figcaption>Musterstraße, Ecke Lindenweg. Skizze, nicht maßstabsgetreu.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Kontakt -->
+    <section id="kontakt" class="section section--tint" aria-labelledby="kontakt-titel">
+      <div class="container split split--info">
+        <div class="prose">
+          <h2 id="kontakt-titel">Kontakt</h2>
+          <p>Sie möchten einen ganzen Kuchen vorbestellen, eine kleine Feier bei uns ausrichten oder haben eine Frage? Rufen Sie an oder schreiben Sie uns.</p>
+          <p class="kontakt-telefon"><a class="tel" href="tel:+493023125000">030 23125 000</a><br><span class="leise">Dienstag bis Sonntag während der Öffnungszeiten</span></p>
+          <p class="leise">Ganze Kuchen bitte zwei Tage vorher bestellen.</p>
+        </div>
+
+        <!-- Demo: Das Formular verschickt nichts. Für den Echtbetrieb braucht es einen Versand (z. B. Formular-Dienst oder Server-Skript) und eine angepasste Datenschutzerklärung. -->
+        <form class="form info-card" id="kontaktformular" novalidate>
+          <p class="form__hinweis">Bitte füllen Sie alle Felder aus.</p>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required
+                   aria-describedby="name-fehler"
+                   data-error-missing="Bitte geben Sie Ihren Namen an.">
+            <p class="field__error" id="name-fehler" hidden></p>
+          </div>
+          <div class="field">
+            <label for="email">E-Mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required
+                   aria-describedby="email-fehler"
+                   data-error-missing="Bitte geben Sie Ihre E-Mail-Adresse an, damit wir antworten können."
+                   data-error-invalid="Diese E-Mail-Adresse ist unvollständig. Bitte prüfen Sie das @ und die Endung.">
+            <p class="field__error" id="email-fehler" hidden></p>
+          </div>
+          <div class="field">
+            <label for="anliegen">Anliegen</label>
+            <select id="anliegen" name="anliegen">
+              <option>Frage</option>
+              <option>Kuchen vorbestellen</option>
+              <option>Feier oder Gruppe</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="nachricht">Nachricht</label>
+            <textarea id="nachricht" name="nachricht" rows="5" required
+                      aria-describedby="nachricht-fehler"
+                      data-error-missing="Bitte schreiben Sie uns kurz, worum es geht."></textarea>
+            <p class="field__error" id="nachricht-fehler" hidden></p>
+          </div>
+          <div class="field field--check">
+            <input id="datenschutz" name="datenschutz" type="checkbox" required
+                   aria-describedby="datenschutz-fehler"
+                   data-error-missing="Bitte bestätigen Sie, dass Sie die Datenschutzhinweise gelesen haben.">
+            <label for="datenschutz">Ich habe die <a href="#datenschutz-text">Datenschutzhinweise</a> gelesen (unten auf der Seite).</label>
+            <p class="field__error" id="datenschutz-fehler" hidden></p>
+          </div>
+          <button class="button" type="submit">Nachricht senden</button>
+          <div class="form__status" role="status" tabindex="-1"></div>
+        </form>
+
+        <template id="formular-demo-meldung">
+          <strong>Danke, Ihre Angaben sind vollständig.</strong>
+          Dies ist eine Demo-Website, die Nachricht wurde nicht verschickt.
+        </template>
+        <template id="formular-fehler-meldung">
+          Bitte prüfen Sie die markierten Felder.
+        </template>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <p class="footer__name">Café Milchmond</p>
+          <p>Musterstraße 1, 12345 Musterstadt<br>
+             <a class="tel" href="tel:+493023125000">030 23125 000</a></p>
+        </div>
+        <div class="footer__rechtliches">
+          <details id="impressum">
+            <summary>Impressum</summary>
+            <div class="details__inhalt">
+              <p>Angaben gemäß § 5 DDG</p>
+              <p>Café Milchmond<br>[Inhaberin oder Inhaber]<br>Musterstraße 1<br>12345 Musterstadt</p>
+              <p>Telefon: 030 23125 000<br>E-Mail: [E-Mail-Adresse]</p>
+              <p>Umsatzsteuer-ID: [USt-IdNr.]</p>
+            </div>
+          </details>
+          <details id="datenschutz-text">
+            <summary>Datenschutz</summary>
+            <div class="details__inhalt">
+              <p>Diese Website setzt keine Cookies und lädt keine Inhalte von fremden Servern. Schriften und Bilder liegen auf demselben Server wie die Seite.</p>
+              <p>Beim Aufruf speichert der Server technisch notwendige Zugriffsdaten (IP-Adresse, Zeitpunkt, aufgerufene Seite) für [Speicherdauer laut Hoster], um den Betrieb abzusichern.</p>
+              <p>Das Kontaktformular verschickt auf dieser Demo-Website keine Daten.</p>
+              <p>Verantwortlich: [Name und Anschrift wie im Impressum]</p>
+            </div>
+          </details>
+        </div>
+      </div>
+      <p class="footer__demo">Demo-Website von Jelkdigital. Der gezeigte Betrieb ist erfunden.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
