@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gasthaus Ellernbrook – regionale Küche und Saal für Feiern in Musterstadt</title>
+  <meta name="description" content="Gasthaus Ellernbrook in der Musterstraße 1: regionale Küche nach Familienrezepten, Garten mit 40 Plätzen und Saal für Feiern bis 80 Gäste. Tisch oder Feier anfragen.">
+  <!-- Demo: noindex bleibt auch nach der Veröffentlichung gesetzt -->
+  <meta name="robots" content="noindex, nofollow">
+  <script src="/passwort.js"></script>
+  <meta name="theme-color" content="#F6F1E4">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/bitter-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body
+  data-placeholder-label="Bild fehlt"
+  data-menu-open-label="Menü"
+  data-menu-close-label="Schließen">
+
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <!-- Kein Logo: der Name steht in der Überschriftenschrift -->
+      <a class="wordmark" href="#start">Gasthaus Ellernbrook</a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation">
+        <span class="nav-toggle__icon" aria-hidden="true"></span>
+        <span class="nav-toggle__label">Menü</span>
+      </button>
+
+      <nav id="hauptnavigation" class="site-nav" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="#ueber-uns">Über uns</a></li>
+          <li><a href="#speisekarte">Speisekarte</a></li>
+          <li><a href="#feiern">Feiern</a></li>
+          <li><a href="#galerie">Galerie</a></li>
+          <li><a href="#oeffnungszeiten">Öffnungszeiten</a></li>
+          <li><a href="#anfahrt">Anfahrt</a></li>
+          <li class="nav-cta"><a class="button" href="#anfrage" data-anlass="tisch">Tisch anfragen</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+
+    <!-- Startbereich: breites Foto, darunter Textblock -->
+    <section id="start" class="hero" aria-labelledby="hero-titel">
+      <div class="container">
+        <!-- Zwei Zuschnitte: breit (ab 768 px) und 4:3 fürs Handy -->
+        <figure class="media media--hero">
+          <picture>
+            <source media="(max-width: 767px)" srcset="bilder/hero-mobil.jpg" width="1200" height="900">
+            <img src="bilder/hero.jpg" width="2400" height="1000" fetchpriority="high"
+                 data-placeholder-file="bilder/hero.jpg · 12:5, 2400 × 1000 px · Handy: bilder/hero-mobil.jpg · 4:3, 1200 × 900 px"
+                 alt="Die Gaststube: Holztische und gepolsterte Bänke vor großen Fenstern, darüber warme Hängelampen">
+          </picture>
+        </figure>
+
+        <div class="hero__text">
+          <div class="hero__intro">
+            <h1 id="hero-titel">Gasthaus Ellernbrook</h1>
+            <p class="hero__lead">Regionale Küche nach Rezepten aus der Familie, in dritter Generation. Die Karte wechselt mit der Jahreszeit, der Saal fasst bis zu 80 Gäste.</p>
+          </div>
+
+          <div class="hero__aktion">
+            <!-- Status: wird aus der Tabelle „Öffnungszeiten“ berechnet. Platzhalter {start}, {ende}, {kueche}, {tag}, {wochentag} -->
+            <p class="status" id="oeffnungsstatus"
+               data-text-open="Heute geöffnet bis {ende} Uhr"
+               data-text-kitchen-open="Küche bis {kueche} Uhr"
+               data-text-kitchen-closed="Küche hat schon geschlossen"
+               data-text-later="Heute ab {start} Uhr geöffnet"
+               data-text-closed="Heute geschlossen. Wieder geöffnet {tag} ab {start} Uhr"
+               data-text-tomorrow="morgen"
+               data-text-weekday="am {wochentag}">
+              <span class="status__haupt">Mittwoch bis Sonntag geöffnet</span>
+              <span class="status__kueche"></span>
+            </p>
+            <div class="hero__buttons">
+              <a class="button" href="#anfrage" data-anlass="tisch">Tisch anfragen</a>
+              <a class="text-link" href="#anfrage" data-anlass="feier">Feier anfragen</a>
+              <a class="text-link" href="tel:+493023125000">Anrufen: 030 23125 000</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Über uns -->
+    <section id="ueber-uns" class="section section--tint" aria-labelledby="ueber-uns-titel">
+      <div class="container split">
+        <div class="prose">
+          <h2 id="ueber-uns-titel">Über uns</h2>
+          <p>Das Ellernbrook ist ein Familienbetrieb, inzwischen in dritter Generation. Gekocht wird nach den Rezepten, die in der Familie weitergegeben werden: die Rinderbrühe, die Rouladen, der Apfelstrudel.</p>
+          <p>Unsere Karte wechselt mit der Jahreszeit. Was gerade wächst und geerntet wird, kommt in die Küche.</p>
+          <ul class="gericht-liste zahlen">
+            <li class="gericht"><span class="gericht__name">Plätze in der Gaststube</span><span class="gericht__preis">60</span></li>
+            <li class="gericht"><span class="gericht__name">Plätze im Garten</span><span class="gericht__preis">40</span></li>
+            <li class="gericht"><span class="gericht__name">Gäste im Saal</span><span class="gericht__preis">80</span></li>
+          </ul>
+        </div>
+        <figure class="media media--portrait">
+          <img src="bilder/ueber-uns.jpg" width="1200" height="1500" loading="lazy"
+               alt="In der Küche: ein Koch richtet unter den Wärmelampen einen Teller an">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Speisekarte: wie gedruckt, ohne Fotos und ohne Kästen -->
+    <section id="speisekarte" class="section" aria-labelledby="speisekarte-titel">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="speisekarte-titel">Speisekarte</h2>
+          <p>Die Karte wechselt mit der Jahreszeit. Diese Gerichte kochen wir gerade.</p>
+        </div>
+
+        <div class="karte">
+          <div class="karte__spalten">
+            <div class="karte__gruppe karte__gruppe--vor">
+                <h3>Vorspeisen</h3>
+                <ul class="gericht-liste">
+                  <li class="gericht"><span class="gericht__name">Rinderbrühe mit Flädle</span><span class="gericht__preis">6,50 €</span></li>
+                  <li class="gericht"><span class="gericht__name">Kartoffelsuppe mit Majoran</span><span class="gericht__preis">6,90 €</span></li>
+                  <li class="gericht"><span class="gericht__name">Feldsalat mit Speck und Croûtons</span><span class="gericht__preis">9,50 €</span></li>
+                  <li class="gericht"><span class="gericht__name">Hausgebeizter Lachs mit Senfsoße</span><span class="gericht__preis">12,80 €</span></li>
+                </ul>
+              </div>
+            <div class="karte__gruppe karte__gruppe--haupt">
+              <h3>Hauptgerichte</h3>
+              <ul class="gericht-liste">
+                <li class="gericht"><span class="gericht__name">Schweinebraten mit Rotkohl und Klößen</span><span class="gericht__preis">17,90 €</span></li>
+                <li class="gericht"><span class="gericht__name">Rinderroulade mit Kartoffelpüree</span><span class="gericht__preis">21,50 €</span></li>
+                <li class="gericht"><span class="gericht__name">Wiener Schnitzel vom Kalb mit Bratkartoffeln</span><span class="gericht__preis">25,80 €</span></li>
+                <li class="gericht"><span class="gericht__name">Zwiebelrostbraten mit Spätzle</span><span class="gericht__preis">27,50 €</span></li>
+                <li class="gericht"><span class="gericht__name">Forelle Müllerin mit Petersilienkartoffeln</span><span class="gericht__preis">22,90 €</span></li>
+                <li class="gericht"><span class="gericht__name">Käsespätzle mit Röstzwiebeln</span><span class="gericht__preis">14,90 €</span></li>
+                <li class="gericht"><span class="gericht__name">Pilzragout mit Semmelknödeln</span><span class="gericht__preis">16,50 €</span></li>
+              </ul>
+            </div>
+            <div class="karte__gruppe karte__gruppe--dessert">
+                <h3>Desserts</h3>
+                <ul class="gericht-liste">
+                  <li class="gericht"><span class="gericht__name">Apfelstrudel mit Vanillesoße</span><span class="gericht__preis">7,90 €</span></li>
+                  <li class="gericht"><span class="gericht__name">Rote Grütze mit Sahne</span><span class="gericht__preis">6,80 €</span></li>
+                  <li class="gericht"><span class="gericht__name">Kaiserschmarrn mit Zwetschgenkompott</span><span class="gericht__preis">10,50 €</span></li>
+                </ul>
+              </div>
+          </div>
+        </div>
+        <p class="karte__fuss">Preise in Euro, inklusive Mehrwertsteuer. Fragen zu Allergenen beantwortet Ihnen unser Service gern.</p>
+      </div>
+    </section>
+
+    <!-- Feiern -->
+    <section id="feiern" class="section section--tint" aria-labelledby="feiern-titel">
+      <div class="container split split--bild-links split--mitte">
+        <div class="prose">
+          <h2 id="feiern-titel">Feiern im Saal</h2>
+          <p>Unser Saal bietet Platz für bis zu 80 Gäste: für Geburtstage, Hochzeiten und Firmenfeiern. Das Menü sprechen wir vorab gemeinsam mit Ihnen ab, damit es zu Ihrem Fest und Ihren Gästen passt.</p>
+          <ol class="schritte">
+            <li>Sie schicken uns Anlass, Wunschtermin und die ungefähre Zahl der Gäste.</li>
+            <li>Wir melden uns bei Ihnen und stellen gemeinsam das Menü zusammen.</li>
+            <li>Am Festtag ist der Saal für Sie eingedeckt.</li>
+          </ol>
+          <p class="feiern__aktion"><a class="button" href="#anfrage" data-anlass="feier">Feier anfragen</a></p>
+        </div>
+        <figure class="media media--landscape split__bild">
+          <img src="bilder/feiern-saal.jpg" width="1800" height="1200" loading="lazy"
+               alt="Der Saal mit Holzwänden und Kamin, lange Tafeln für eine Feier eingedeckt">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Galerie -->
+    <section id="galerie" class="section" aria-labelledby="galerie-titel">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="galerie-titel">Galerie</h2>
+          <p>Gaststube, Garten und ein paar Teller aus unserer Küche.</p>
+        </div>
+        <!-- Bilder: Datei in /bilder ablegen, dann ersetzt sie den Platzhalter. Format steht im Platzhalter. -->
+        <ul class="galerie">
+          <li>
+            <figure class="media media--landscape"><img src="bilder/galerie-gaststube.jpg" width="1800" height="1200" loading="lazy" alt="Ein eingedeckter Tisch mit Tischdecke in der holzvertäfelten Gaststube"></figure>
+          </li>
+          <li>
+            <figure class="media media--landscape"><img src="bilder/galerie-tresen.jpg" width="1800" height="1200" loading="lazy" alt="Am Tresen wird ein Bier frisch gezapft"></figure>
+          </li>
+          <li>
+            <figure class="media media--landscape"><img src="bilder/galerie-schweinebraten.jpg" width="1800" height="1200" loading="lazy" alt="Ein Braten mit knuspriger Kruste und Möhren auf einem Holzbrett"></figure>
+          </li>
+          <li>
+            <figure class="media media--landscape"><img src="bilder/galerie-apfelstrudel.jpg" width="1800" height="1200" loading="lazy" alt="Apfelstrudel mit Puderzucker und Sahne auf einem Steingutteller"></figure>
+          </li>
+          <li>
+            <figure class="media media--landscape"><img src="bilder/galerie-garten.jpg" width="1800" height="1200" loading="lazy" alt="Holztische und Bänke im Garten, im Schatten der Bäume"></figure>
+          </li>
+          <li>
+            <figure class="media media--landscape"><img src="bilder/galerie-kaiserschmarrn.jpg" width="1800" height="1200" loading="lazy" alt="Kaiserschmarrn in der Pfanne mit einem Schälchen Apfelmus, auf karierter Tischdecke"></figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Öffnungszeiten -->
+    <section id="oeffnungszeiten" class="section section--tint" aria-labelledby="oeffnungszeiten-titel">
+      <div class="container split">
+        <div class="prose">
+          <h2 id="oeffnungszeiten-titel">Öffnungszeiten</h2>
+          <p>Die Küche schließt jeweils eine Stunde früher. Montags und dienstags haben wir Ruhetag.</p>
+          <p>Für einen Tisch am Wochenende fragen Sie am besten ein paar Tage vorher an, gern auch telefonisch unter <a href="tel:+493023125000">030 23125 000</a>.</p>
+        </div>
+
+        <!-- data-day: 0 = Sonntag, 1 = Montag … 6 = Samstag. Ruhetag: data-open leer lassen.
+             data-kitchen: Küchenschluss. Die sichtbaren Zeiten in den Zellen bitte mit ändern. -->
+        <table class="zeiten" id="zeiten-tabelle" data-text-today="heute">
+          <caption class="visually-hidden">Öffnungszeiten und Küchenzeiten nach Wochentag</caption>
+          <thead>
+            <tr><th scope="col">Tag</th><th scope="col">Geöffnet</th><th scope="col">Küche bis</th></tr>
+          </thead>
+          <tbody>
+            <tr data-day="1" data-open="" data-close="" data-kitchen=""><th scope="row">Montag</th><td>Ruhetag</td><td></td></tr>
+            <tr data-day="2" data-open="" data-close="" data-kitchen=""><th scope="row">Dienstag</th><td>Ruhetag</td><td></td></tr>
+            <tr data-day="3" data-open="17:00" data-close="22:00" data-kitchen="21:00"><th scope="row">Mittwoch</th><td>17–22 Uhr</td><td>21 Uhr</td></tr>
+            <tr data-day="4" data-open="17:00" data-close="22:00" data-kitchen="21:00"><th scope="row">Donnerstag</th><td>17–22 Uhr</td><td>21 Uhr</td></tr>
+            <tr data-day="5" data-open="17:00" data-close="22:00" data-kitchen="21:00"><th scope="row">Freitag</th><td>17–22 Uhr</td><td>21 Uhr</td></tr>
+            <tr data-day="6" data-open="12:00" data-close="22:00" data-kitchen="21:00"><th scope="row">Samstag</th><td>12–22 Uhr</td><td>21 Uhr</td></tr>
+            <tr data-day="0" data-open="11:30" data-close="20:00" data-kitchen="19:00"><th scope="row">Sonntag</th><td>11.30–20 Uhr</td><td>19 Uhr</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Anfahrt -->
+    <section id="anfahrt" class="section" aria-labelledby="anfahrt-titel">
+      <div class="container split">
+        <div class="prose">
+          <h2 id="anfahrt-titel">Anfahrt</h2>
+          <address class="adresse">
+            Gasthaus Ellernbrook<br>
+            Musterstraße 1<br>
+            12345 Musterstadt
+          </address>
+          <p>Telefon <a href="tel:+493023125000">030 23125 000</a><br>
+             E-Mail <a href="mailto:hallo@example.com">hallo@example.com</a></p>
+          <p class="leise">Der Garten liegt direkt am Haus. Wenn Sie mit einer größeren Gruppe oder mit Rollstuhl kommen, sagen Sie uns bei der Anfrage kurz Bescheid, dann richten wir den Tisch passend ein.</p>
+        </div>
+
+        <!-- Platzhalter für die Karte: keine echte Karte laden. Später z. B. ein Kartenbild einsetzen
+             oder eine Karte erst nach Einwilligung einbinden (Datenschutz anpassen). -->
+        <div class="karte-platzhalter" role="img" aria-label="Platzhalter für eine Karte mit der Lage des Gasthauses, Musterstraße 1 in Musterstadt">
+          <strong aria-hidden="true">Platzhalter für die Karte</strong>
+          <span aria-hidden="true">Lage des Gasthauses: Musterstraße 1, 12345 Musterstadt</span>
+          <span aria-hidden="true">Format 4:3, z. B. 1200 × 900 px</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Anfrage -->
+    <section id="anfrage" class="section section--tint" aria-labelledby="anfrage-titel">
+      <div class="container anfrage">
+        <div class="anfrage__kontakt">
+          <h2 id="anfrage-titel">Tisch oder Feier anfragen</h2>
+          <p>Schreiben Sie uns, wann Sie kommen möchten und mit wie vielen Personen. Wir melden uns mit einer Bestätigung oder einem Vorschlag.</p>
+          <ul class="kontaktliste">
+            <li><span>Telefon</span><a href="tel:+493023125000">030 23125 000</a></li>
+            <li><span>E-Mail</span><a href="mailto:hallo@example.com">hallo@example.com</a></li>
+          </ul>
+        </div>
+
+        <!-- Demo: Das Formular verschickt und speichert nichts. Für den Echtbetrieb braucht es einen Versand
+             (z. B. Formular-Dienst oder Server-Skript) und eine angepasste Datenschutzerklärung. -->
+        <form class="form" id="anfrageformular" novalidate
+              data-error-ruhetag="Montags und dienstags ist Ruhetag. Bitte wählen Sie einen anderen Tag."
+              data-error-zeit="An diesem Tag kocht die Küche von {start} bis {kueche} Uhr. Bitte wählen Sie eine Uhrzeit vor {kueche} Uhr."
+              data-max-tisch="20"
+              data-error-tisch-gross="Für Gruppen ab 21 Personen wählen Sie bitte „Feier im Saal“ oder rufen Sie uns an."
+              data-error-saal="In den Saal passen bis zu 80 Gäste. Für größere Feiern rufen Sie uns bitte an."
+              data-hint-zeit="{wochentag}: Küche von {start} bis {kueche} Uhr"
+              data-hint-ruhetag="{wochentag} ist Ruhetag."
+              data-recap-tisch="Tisch für {personen} Personen am {datum} um {uhrzeit} Uhr."
+              data-recap-feier="Feier im Saal für {personen} Gäste am {datum} um {uhrzeit} Uhr.">
+
+          <fieldset class="anlass">
+            <legend>Anlass</legend>
+            <div class="anlass__optionen">
+              <div class="anlass__option">
+                <input type="radio" id="anlass-tisch" name="anlass" value="tisch" checked>
+                <label for="anlass-tisch">Tisch</label>
+              </div>
+              <div class="anlass__option">
+                <input type="radio" id="anlass-feier" name="anlass" value="feier">
+                <label for="anlass-feier">Feier im Saal</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form__reihe">
+            <div class="field">
+              <label for="datum">Datum</label>
+              <input id="datum" name="datum" type="date" required
+                     aria-describedby="datum-hilfe datum-fehler"
+                     data-error-missing="Bitte wählen Sie ein Datum."
+                     data-error-past="Dieses Datum liegt in der Vergangenheit. Bitte wählen Sie ein Datum ab heute.">
+              <p class="field__hilfe" id="datum-hilfe">Montag und Dienstag ist Ruhetag.</p>
+              <p class="field__error" id="datum-fehler" hidden></p>
+            </div>
+            <div class="field">
+              <label for="uhrzeit">Uhrzeit</label>
+              <input id="uhrzeit" name="uhrzeit" type="time" required step="900"
+                     aria-describedby="uhrzeit-hilfe uhrzeit-fehler"
+                     data-error-missing="Bitte geben Sie eine Uhrzeit an.">
+              <p class="field__hilfe" id="uhrzeit-hilfe"></p>
+              <p class="field__error" id="uhrzeit-fehler" hidden></p>
+            </div>
+            <div class="field">
+              <label for="personen">Personen</label>
+              <input id="personen" name="personen" type="number" inputmode="numeric" min="1" max="80" required
+                     aria-describedby="personen-fehler"
+                     data-error-missing="Bitte geben Sie an, für wie viele Personen."
+                     data-error-invalid="Bitte geben Sie eine Zahl ab 1 ein.">
+              <p class="field__error" id="personen-fehler" hidden></p>
+            </div>
+          </div>
+
+          <div class="form__reihe form__reihe--2">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required
+                     aria-describedby="name-fehler"
+                     data-error-missing="Bitte geben Sie Ihren Namen an.">
+              <p class="field__error" id="name-fehler" hidden></p>
+            </div>
+            <div class="field">
+              <label for="email">E-Mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" required
+                     aria-describedby="email-fehler"
+                     data-error-missing="Bitte geben Sie Ihre E-Mail-Adresse an, damit wir antworten können."
+                     data-error-invalid="Diese E-Mail-Adresse ist unvollständig. Bitte prüfen Sie das @ und die Endung.">
+              <p class="field__error" id="email-fehler" hidden></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="telefon">Telefon <span class="field__optional">(freiwillig)</span></label>
+            <input id="telefon" name="telefon" type="tel" autocomplete="tel" aria-describedby="telefon-hilfe">
+            <p class="field__hilfe" id="telefon-hilfe">Für kurze Rückfragen, zum Beispiel zum Menü einer Feier.</p>
+          </div>
+
+          <div class="field">
+            <label for="nachricht">Nachricht <span class="field__optional">(freiwillig)</span></label>
+            <textarea id="nachricht" name="nachricht" rows="4"></textarea>
+          </div>
+
+          <div class="form__fuss">
+            <p class="form__hinweis">Wie wir mit Ihren Angaben umgehen, lesen Sie in den <a href="datenschutz.html" target="_blank" rel="noopener">Hinweisen zum Datenschutz</a> (öffnet in neuem Tab, Ihre Eingaben bleiben erhalten).</p>
+            <button class="button" type="submit">Anfrage senden</button>
+            <div class="form__status" role="status" tabindex="-1"></div>
+          </div>
+        </form>
+
+        <template id="formular-demo-meldung">Dies ist eine Demo. Ihre Anfrage wurde nicht gesendet.</template>
+        <template id="formular-fehler-meldung">Bitte prüfen Sie die markierten Felder.</template>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Schnellzugriff unten, nur auf Handy und Tablet -->
+  <nav class="aktionsleiste" aria-label="Schnellzugriff">
+    <a class="button" href="#anfrage" data-anlass="tisch">Tisch anfragen</a>
+    <a class="aktionsleiste__tel" href="tel:+493023125000">Anrufen</a>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div>
+        <p class="footer__name">Gasthaus Ellernbrook</p>
+        <p>Musterstraße 1, 12345 Musterstadt</p>
+        <p class="footer__kontakt"><a href="tel:+493023125000">030 23125 000</a> <a href="mailto:hallo@example.com">hallo@example.com</a></p>
+      </div>
+      <ul class="footer__links">
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+      </ul>
+    </div>
+    <p class="footer__demo">Demo-Website von Jelkdigital. Der gezeigte Betrieb ist erfunden.</p>
+  </footer>
+
+</body>
+</html>
