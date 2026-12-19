@@ -4,6 +4,7 @@
 - Der alte Webspace (jelk.kiterunner.net) leitet per 301 auf jelkdigital.de um (`.github/workflows/upload.yml` lädt dort nur noch eine `.htaccess` hoch).
 - `alt/` (nur Backups und Bausteine) ist über GitHub Pages erreichbar.
 - Impressum und Datenschutz stehen in `index.html` (Hosting: GitHub Pages, Domain + Mail: Variomedia).
+- Anfragen laufen über den Tally-Fragebogen https://tally.so/r/RW4P9l (Knopf „Kostenlose Vorschau“ im Startbereich, „Zum Formular“ im Preis-Kasten, Kachel im Kontakt-Bereich). Kontakt sonst nur per E-Mail; WhatsApp und Telefon sind nicht mehr auf der Seite (Telefon nur noch in Impressum und Datenschutz).
 - Beispiele (Reiter im Abschnitt „Beispiele“): Elegant, Gemütlich, Traditionell, Frech, Klar. Liste im Script von `index.html` (`BEISPIELE`); ein Eintrag mit `datei: ""` zeigt „folgt in Kürze“.
   - Elegant = `beispiele/elegant/` (Noctelle, eigene Schriften und Bilder, Bildnachweis in `bilder/BILDNACHWEIS.md`).
   - Gemütlich = `beispiele/gemuetlich/` (Café Milchmond, Stil „Gemütlich“, eigene Schriften und Bilder, Bildnachweis in `bilder/BILDNACHWEIS.md`; Bilder mit `-klein.jpg` sind Handy-Fassungen).
