@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elektro Hollerbeck – Elektro-Meisterbetrieb in Musterstadt</title>
+  <meta name="description" content="Elektro-Meisterbetrieb in Musterstadt und 30 km Umkreis: Elektroinstallation, Sanierung alter Elektrik, Wallboxen, Smart Home, E-Check und Reparaturen. Angebot anfragen oder anrufen: 030 23125 000.">
+  <!-- Demo: noindex bleibt auch nach der Veröffentlichung gesetzt -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body
+  data-placeholder-label="Bild fehlt"
+  data-menu-open-label="Menü"
+  data-menu-close-label="Schließen"
+  data-status-offen="Heute erreichbar bis {bis} Uhr"
+  data-status-spaeter="Heute ab {von} Uhr erreichbar"
+  data-status-zu="Jetzt nicht erreichbar. Wieder {tag} ab {von} Uhr. Anfragen können Sie jederzeit über das Formular senden."
+  data-morgen-label="morgen"
+  data-heute-label="Heute"
+  data-form-fehler="Bitte prüfen Sie die markierten Felder ({anzahl})."
+  data-form-demo="Dies ist eine Demo. Ihre Anfrage wurde nicht gesendet.">
+
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="wordmark" href="#start">Elektro Hollerbeck</a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation">
+        <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+          <path class="nav-toggle__auf" d="M4 7h16M4 12h16M4 17h16" />
+          <path class="nav-toggle__zu" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+        <span class="nav-toggle__text">Menü</span>
+      </button>
+
+      <nav class="site-nav" id="hauptnavigation" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="#leistungen">Leistungen</a></li>
+          <li><a href="#ueber-uns">Über uns</a></li>
+          <li><a href="#ablauf">Ablauf</a></li>
+          <li><a href="#arbeiten">Arbeitsbeispiele</a></li>
+          <li><a href="#einsatzgebiet">Einsatzgebiet</a></li>
+          <li class="nav-cta"><a class="button" href="#anfrage">Angebot anfragen</a></li>
+          <li class="nav-anruf"><a class="button button--dunkel" href="tel:+493023125000"><span>Jetzt anrufen</span> <span class="button__nummer">030 23125 000</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+
+    <!-- Startbereich -->
+    <section class="hero" id="start" aria-labelledby="start-titel">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1 id="start-titel">Elektroarbeiten in Musterstadt, sauber geplant und verbindlich erledigt</h1>
+          <p class="lead">Wir sind ein familiengeführter Meisterbetrieb für Hausbesitzer, Vermieter und kleine Gewerbebetriebe. Von der neuen Installation bis zur Störung: ein fester Ansprechpartner, ein schriftliches Angebot, ein verbindlicher Termin.</p>
+          <div class="hero__buttons">
+            <a class="button" href="#anfrage">Angebot anfragen</a>
+            <a class="button button--dunkel" href="tel:+493023125000">
+              <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg>
+              <span>Jetzt anrufen</span> <span class="button__nummer">030 23125 000</span>
+            </a>
+          </div>
+          <p class="status" id="erreichbar-status" aria-live="polite" hidden></p>
+        </div>
+        <figure class="hero__bild media media--hoch" data-placeholder-file="bilder/hero.jpg · 4:5, 1200 × 1500 px">
+          <img src="bilder/hero.jpg" srcset="bilder/hero-800.jpg 800w, bilder/hero.jpg 1200w" sizes="(min-width: 1024px) 34rem, 100vw" width="1200" height="1500" fetchpriority="high"
+               alt="Elektriker mit Schutzhelm und Handschuhen arbeitet an einer Unterverteilung an der Wand">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Leistungen -->
+    <section class="section section--linie" id="leistungen" aria-labelledby="leistungen-titel">
+      <div class="container">
+        <div class="section__kopf">
+          <h2 id="leistungen-titel">Leistungen</h2>
+          <p>Für Neubau, Altbau und Gewerbe. Wir planen, installieren, prüfen und reparieren, alles aus einer Hand.</p>
+        </div>
+        <ul class="leistungen">
+          <li class="leistung">
+            <svg class="icon icon--gross" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /><path d="M12 20v-5" /><path d="M9.5 15h5" /></svg>
+            <h3>Elektroinstallation im Neubau und Altbau</h3>
+            <p>Von der Planung der Steckdosen und Leitungen bis zum fertigen Zählerschrank, passend zu Ihren Räumen.</p>
+          </li>
+          <li class="leistung">
+            <svg class="icon icon--gross" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false"><path d="M4 20l7-7" /><path d="M14.5 3.5a4.5 4.5 0 0 0-4 6.3L9 11.3l3.7 3.7 1.5-1.5a4.5 4.5 0 0 0 6.3-4l-2.8 2.8-3-3 2.8-2.8a4.5 4.5 0 0 0-3-3z" /></svg>
+            <h3>Sanierung alter Elektrik</h3>
+            <p>Alte Leitungen, fehlender Schutzschalter, zu wenig Steckdosen: Wir bringen die Anlage auf den heutigen Stand.</p>
+          </li>
+          <li class="leistung">
+            <svg class="icon icon--gross" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false"><rect x="3" y="3" width="11" height="15" rx="2" /><path d="M9.5 7l-2 3.5h3l-2 3.5" /><path d="M14 12h3a1.5 1.5 0 0 1 1.5 1.5V18a2 2 0 0 0 3 1.7" /><path d="M6 21h5" /></svg>
+            <h3>Wallboxen für Elektroautos</h3>
+            <p>Wir prüfen Ihren Hausanschluss, setzen die Wallbox und kümmern uns um die Anmeldung beim Netzbetreiber.</p>
+          </li>
+          <li class="leistung">
+            <svg class="icon icon--gross" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false"><path d="M9 18h6" /><path d="M10 21h4" /><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z" /></svg>
+            <h3>Smart Home und Beleuchtung</h3>
+            <p>Licht, Rollläden und Heizung per Taster oder App steuern. Dazu Leuchten, die zu Raum und Nutzung passen.</p>
+          </li>
+          <li class="leistung">
+            <svg class="icon icon--gross" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V3h6v1" /><path d="M9 13l2 2 4-4" /></svg>
+            <h3>E-Check und Prüfung von Anlagen</h3>
+            <p>Regelmäßige Prüfung für Vermieter und Betriebe, mit Prüfprotokoll für Ihre Unterlagen und Ihre Versicherung.</p>
+          </li>
+          <li class="leistung">
+            <svg class="icon icon--gross" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5L21 21" /><path d="M11 7l-2 3.5h3L10 14" /></svg>
+            <h3>Reparaturen und Störungssuche</h3>
+            <p>Sicherung fliegt raus, Steckdose ohne Strom, Licht flackert: Wir finden die Ursache und beheben sie.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Über uns -->
+    <section class="section section--linie" id="ueber-uns" aria-labelledby="ueber-uns-titel">
+      <div class="container split">
+        <div class="split__text">
+          <h2 id="ueber-uns-titel">Über uns</h2>
+          <p class="lead">Elektro Hollerbeck ist ein familiengeführter Meisterbetrieb mit 6 Mitarbeitern. Wer Ihr Vorhaben am Telefon aufnimmt, kennt auch die Leute, die später bei Ihnen arbeiten.</p>
+          <ul class="zusagen">
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5" /><path d="M5 20a7 7 0 0 1 14 0" /></svg>
+              <span><strong>Feste Ansprechpartner</strong> von der ersten Frage bis zur Abnahme.</span>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6z" /><path d="M15 3v4h4" /><path d="M9 12h7M9 16h7" /></svg>
+              <span><strong>Angebote kommen schriftlich,</strong> damit Sie wissen, was es kostet.</span>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="16" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /><path d="M9 15l2 2 4-4" /></svg>
+              <span><strong>Termine werden verbindlich abgesprochen</strong>, mit Tag und Uhrzeit.</span>
+            </li>
+          </ul>
+        </div>
+        <figure class="split__bild media media--quer" data-placeholder-file="bilder/ueber-uns.jpg · 4:3, 1200 × 900 px">
+          <img src="bilder/ueber-uns.jpg" srcset="bilder/ueber-uns-800.jpg 800w, bilder/ueber-uns.jpg 1200w" sizes="(min-width: 768px) 50vw, 100vw" width="1200" height="900" loading="lazy"
+               alt="Monteur mit Kappe verdrahtet einen geöffneten Verteilerkasten">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Ablauf -->
+    <section class="section section--linie" id="ablauf" aria-labelledby="ablauf-titel">
+      <div class="container">
+        <div class="section__kopf">
+          <h2 id="ablauf-titel">So läuft es ab</h2>
+          <p>Drei Schritte, bevor wir anfangen. Sie entscheiden erst, wenn Sie das Angebot schwarz auf weiß haben.</p>
+        </div>
+        <ol class="ablauf">
+          <li class="ablauf__schritt">
+            <h3>Anfrage senden</h3>
+            <p>Beschreiben Sie kurz Ihr Vorhaben über das Formular oder am Telefon. Wir melden uns innerhalb von zwei Werktagen.</p>
+          </li>
+          <li class="ablauf__pfeil" aria-hidden="true">
+            <svg viewBox="0 0 48 24" width="48" height="24" focusable="false"><path d="M2 12h42M36 5l8 7-8 7" /></svg>
+          </li>
+          <li class="ablauf__schritt">
+            <h3>Termin vor Ort mit Beratung</h3>
+            <p>Wir sehen uns die Anlage an, besprechen Ihre Wünsche und sagen Ihnen, was nötig ist und was nicht.</p>
+          </li>
+          <li class="ablauf__pfeil" aria-hidden="true">
+            <svg viewBox="0 0 48 24" width="48" height="24" focusable="false"><path d="M2 12h42M36 5l8 7-8 7" /></svg>
+          </li>
+          <li class="ablauf__schritt">
+            <h3>Schriftliches Angebot</h3>
+            <p>Sie bekommen ein klares Angebot mit allen Posten. Passt es, vereinbaren wir einen festen Termin.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Galerie -->
+    <section class="section section--linie" id="arbeiten" aria-labelledby="arbeiten-titel">
+      <div class="container">
+        <div class="section__kopf">
+          <h2 id="arbeiten-titel">Arbeitsbeispiele</h2>
+          <p>Ein Ausschnitt aus dem, was wir täglich tun.</p>
+        </div>
+        <ul class="galerie">
+          <li>
+            <figure class="media media--quer" data-placeholder-file="bilder/galerie-verteiler.jpg · 4:3, 1200 × 900 px">
+              <img src="bilder/galerie-verteiler.jpg" srcset="bilder/galerie-verteiler-800.jpg 800w, bilder/galerie-verteiler.jpg 1200w" sizes="(min-width: 1024px) 24rem, (min-width: 768px) 50vw, 100vw" width="1200" height="900" loading="lazy" alt="Neu bestückter Verteiler mit Sicherungsautomaten und blauen Leitungen">
+              <figcaption>Neuer Verteiler im Einfamilienhaus</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="media media--quer" data-placeholder-file="bilder/galerie-wallbox.jpg · 4:3, 1200 × 900 px">
+              <img src="bilder/galerie-wallbox.jpg" srcset="bilder/galerie-wallbox-800.jpg 800w, bilder/galerie-wallbox.jpg 1200w" sizes="(min-width: 1024px) 24rem, (min-width: 768px) 50vw, 100vw" width="1200" height="900" loading="lazy" alt="Weiße Wallbox an der Hauswand neben dem Carport, ein Elektroauto lädt">
+              <figcaption>Wallbox am Carport</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="media media--quer" data-placeholder-file="bilder/galerie-beleuchtung.jpg · 4:3, 1200 × 900 px">
+              <img src="bilder/galerie-beleuchtung.jpg" srcset="bilder/galerie-beleuchtung-800.jpg 800w, bilder/galerie-beleuchtung.jpg 1200w" sizes="(min-width: 1024px) 24rem, (min-width: 768px) 50vw, 100vw" width="1200" height="900" loading="lazy" alt="Helle Küche mit drei Pendelleuchten über der Kücheninsel">
+              <figcaption>Beleuchtung über der Kücheninsel</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="media media--quer" data-placeholder-file="bilder/galerie-schaltschrank.jpg · 4:3, 1200 × 900 px">
+              <img src="bilder/galerie-schaltschrank.jpg" srcset="bilder/galerie-schaltschrank-800.jpg 800w, bilder/galerie-schaltschrank.jpg 1200w" sizes="(min-width: 1024px) 24rem, (min-width: 768px) 50vw, 100vw" width="1200" height="900" loading="lazy" alt="Geöffneter Schaltschrank mit sauber verlegten Leitungen und Modulen">
+              <figcaption>Schaltschrank für einen Gewerbebetrieb</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="media media--quer" data-placeholder-file="bilder/galerie-installation.jpg · 4:3, 1200 × 900 px">
+              <img src="bilder/galerie-installation.jpg" srcset="bilder/galerie-installation-800.jpg 800w, bilder/galerie-installation.jpg 1200w" sizes="(min-width: 1024px) 24rem, (min-width: 768px) 50vw, 100vw" width="1200" height="900" loading="lazy" alt="Elektriker in Warnweste schließt Leitungen in einem Schrank an">
+              <figcaption>Anschlussarbeiten bei der Sanierung</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="media media--quer" data-placeholder-file="bilder/galerie-pruefung.jpg · 4:3, 1200 × 900 px">
+              <img src="bilder/galerie-pruefung.jpg" srcset="bilder/galerie-pruefung-800.jpg 800w, bilder/galerie-pruefung.jpg 1200w" sizes="(min-width: 1024px) 24rem, (min-width: 768px) 50vw, 100vw" width="1200" height="900" loading="lazy" alt="Messgerät mit Prüfleitungen auf einer Holzplatte, bereit für den E-Check">
+              <figcaption>Messgerät für den E-Check</figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Einsatzgebiet und Erreichbarkeit -->
+    <section class="section section--linie" id="einsatzgebiet" aria-labelledby="einsatzgebiet-titel">
+      <div class="container zwei-spalten">
+        <div>
+          <h2 id="einsatzgebiet-titel">Einsatzgebiet</h2>
+          <p class="einsatz">
+            <svg class="icon icon--gross" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+            <span>Musterstadt und 30 km Umkreis</span>
+          </p>
+          <p>Wir fahren zu Ihnen nach Hause, in Ihre Mietobjekte und in Ihren Betrieb. Liegt Ihr Ort knapp außerhalb? Fragen Sie trotzdem, wir sagen Ihnen ehrlich, ob es passt.</p>
+          <p class="adresse">
+            <strong>Elektro Hollerbeck</strong><br>
+            Musterstraße 1<br>
+            12345 Musterstadt
+          </p>
+        </div>
+
+        <div id="erreichbarkeit">
+          <h2 id="erreichbarkeit-titel">Erreichbarkeit</h2>
+          <table class="zeiten" id="zeiten-tabelle" aria-labelledby="erreichbarkeit-titel">
+            <tbody>
+              <tr data-days="1 2 3 4"><th scope="row">Montag bis Donnerstag</th><td data-von="7:00" data-bis="16:30">7:00 bis 16:30 Uhr</td></tr>
+              <tr data-days="5"><th scope="row">Freitag</th><td data-von="7:00" data-bis="13:00">7:00 bis 13:00 Uhr</td></tr>
+              <tr data-days="6 0"><th scope="row">Samstag und Sonntag</th><td>geschlossen</td></tr>
+            </tbody>
+          </table>
+          <ul class="kontaktwege">
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg>
+              <a href="tel:+493023125000">030 23125 000</a>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+              <a href="mailto:hallo@example.com">hallo@example.com</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Anfrage -->
+    <section class="section section--linie" id="anfrage" aria-labelledby="anfrage-titel">
+      <div class="container anfrage">
+        <div class="anfrage__intro">
+          <h2 id="anfrage-titel">Angebot anfragen</h2>
+          <p>Beschreiben Sie kurz, was gemacht werden soll. Wir melden uns innerhalb von zwei Werktagen und vereinbaren einen Termin vor Ort.</p>
+          <p>Lieber telefonieren? <a href="tel:+493023125000">030 23125 000</a></p>
+        </div>
+
+        <form class="formular" id="anfrage-formular" novalidate>
+          <div class="formular__meldung" id="formular-meldung" role="status" aria-live="polite" tabindex="-1" hidden></div>
+
+          <div class="feld">
+            <label for="f-leistung">Leistung</label>
+            <select id="f-leistung" name="leistung" required aria-describedby="f-leistung-fehler">
+              <option value="">Bitte wählen</option>
+              <option>Elektroinstallation im Neubau oder Altbau</option>
+              <option>Sanierung alter Elektrik</option>
+              <option>Wallbox für ein Elektroauto</option>
+              <option>Smart Home und Beleuchtung</option>
+              <option>E-Check und Prüfung von Anlagen</option>
+              <option>Reparatur oder Störungssuche</option>
+              <option>Sonstiges</option>
+            </select>
+            <p class="feld__fehler" id="f-leistung-fehler" data-meldung="Bitte wählen Sie eine Leistung aus."></p>
+          </div>
+
+          <div class="feld feld--kurz">
+            <label for="f-plz">Postleitzahl</label>
+            <input id="f-plz" name="plz" type="text" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{5}" maxlength="5" aria-describedby="f-plz-fehler">
+            <p class="feld__fehler" id="f-plz-fehler" data-meldung="Bitte geben Sie eine fünfstellige Postleitzahl ein."></p>
+          </div>
+
+          <div class="feld feld--breit">
+            <label for="f-beschreibung">Beschreibung des Vorhabens</label>
+            <textarea id="f-beschreibung" name="beschreibung" rows="5" required minlength="10" aria-describedby="f-beschreibung-hilfe f-beschreibung-fehler"></textarea>
+            <p class="feld__hilfe" id="f-beschreibung-hilfe">Zum Beispiel: „Altbau, 3 Zimmer, Leitungen und Verteiler erneuern“.</p>
+            <p class="feld__fehler" id="f-beschreibung-fehler" data-meldung="Bitte beschreiben Sie Ihr Vorhaben in ein paar Worten."></p>
+          </div>
+
+          <div class="feld feld--breit">
+            <label for="f-zeitraum">Wunschzeitraum <span class="feld__optional">(freiwillig)</span></label>
+            <input id="f-zeitraum" name="zeitraum" type="text" placeholder="z. B. ab März oder so bald wie möglich">
+          </div>
+
+          <div class="feld">
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-fehler">
+            <p class="feld__fehler" id="f-name-fehler" data-meldung="Bitte geben Sie Ihren Namen ein."></p>
+          </div>
+
+          <div class="feld">
+            <label for="f-telefon">Telefon</label>
+            <input id="f-telefon" name="telefon" type="tel" autocomplete="tel" required pattern="[0-9 +\/\(\)\-]{6,}" aria-describedby="f-telefon-fehler">
+            <p class="feld__fehler" id="f-telefon-fehler" data-meldung="Bitte geben Sie eine Telefonnummer ein, unter der wir Sie erreichen."></p>
+          </div>
+
+          <div class="feld feld--breit">
+            <label for="f-email">E-Mail</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-fehler">
+            <p class="feld__fehler" id="f-email-fehler" data-meldung="Bitte geben Sie eine gültige E-Mail-Adresse ein, z. B. name@beispiel.de."></p>
+          </div>
+
+          <div class="feld feld--breit formular__fuss">
+            <p class="feld__hilfe">Alle Felder außer dem Wunschzeitraum sind Pflichtfelder. Hinweise zum Umgang mit Ihren Daten finden Sie in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+            <button class="button" type="submit">Anfrage senden</button>
+          </div>
+
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="anrufleiste" aria-label="Schnellkontakt">
+    <a class="button button--dunkel" href="tel:+493023125000">
+      <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg>
+      <span>Jetzt anrufen</span> <span class="button__nummer">030 23125 000</span>
+    </a>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div>
+        <p class="wordmark wordmark--footer">Elektro Hollerbeck</p>
+        <p>Elektro-Meisterbetrieb für Privat- und Gewerbekunden</p>
+      </div>
+      <div>
+        <p>Musterstraße 1<br>12345 Musterstadt</p>
+      </div>
+      <div>
+        <p><a href="tel:+493023125000">030 23125 000</a><br><a href="mailto:hallo@example.com">hallo@example.com</a></p>
+      </div>
+      <ul class="footer__links">
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+      </ul>
+    </div>
+    <div class="container">
+      <p class="footer__demo">Demo-Website von Jelkdigital. Der gezeigte Betrieb ist erfunden.</p>
+    </div>
+  </footer>
+</body>
+</html>

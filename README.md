@@ -10,5 +10,6 @@
   - Gemütlich = `beispiele/gemuetlich/` (Café Milchmond, Stil „Gemütlich“, eigene Schriften und Bilder, Bildnachweis in `bilder/BILDNACHWEIS.md`; Bilder mit `-klein.jpg` sind Handy-Fassungen).
   - Traditionell = `beispiele/traditionell/` (Gasthaus Ellernbrook, Stil „Traditionell“, mit Impressum- und Datenschutz-Platzhalterseiten, eigene Schriften und Bilder, Bildnachweis in `bilder/BILDNACHWEIS.md`; `hero-mobil.jpg` ist der Handy-Ausschnitt).
   - Frech = `beispiele/frech/` (Smash Rakete, Stil „Frech“, Burgerladen mit Bestellung per Telefon, Impressum- und Datenschutz-Platzhalterseiten, eigene Schriften und Bilder, Bildnachweis in `bilder/BILDNACHWEIS.md`; `hero-burger-maske.png` ist die Freisteller-Maske zum Hero-Foto).
+  - Klar = `beispiele/klar/` (Elektro Hollerbeck, Stil „Klar“, Elektro-Meisterbetrieb mit Anfrageformular nur als Vorschau, Impressum- und Datenschutz-Platzhalterseiten, eigene Schriften und Bilder, Bildnachweis in `bilder/BILDNACHWEIS.md`; Bilder mit `-800.jpg` sind Handy-Fassungen).
   - Die früheren Beispiele (Café Morgenrot, Trattoria Lume, Saison) wurden im Dezember 2026 gelöscht; sie stehen noch in der Git-Historie.
   - Die schwebenden Screenshots im Startbereich (`bilder/vorschau-elegant-*.jpg`) zeigen Noctelle; bei Änderungen am Beispiel neu aufnehmen.
