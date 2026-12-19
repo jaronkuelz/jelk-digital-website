@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smash Rakete – Smash-Burger, Pommes und Shakes zum Mitnehmen in Musterstadt</title>
+  <meta name="description" content="Smash-Burger mit krosser Kruste, Pommes und Shakes zum Mitnehmen. Anrufen, bestellen, abholen: Musterstraße 1, 12345 Musterstadt, Telefon 030 23125 000.">
+  <!-- Demo: noindex bleibt auch nach der Veröffentlichung gesetzt -->
+  <meta name="robots" content="noindex, nofollow">
+  <script src="/passwort.js"></script>
+  <meta name="theme-color" content="#FFD23F">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/work-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<!-- Texte für Skript-Meldungen stehen als data-Attribute hier, damit alle Inhalte in index.html bleiben -->
+<body
+  data-placeholder-label="Bild fehlt"
+  data-menu-open-label="Menü"
+  data-menu-close-label="Schließen"
+  data-status-offen="Jetzt offen bis {bis} Uhr"
+  data-status-spaeter="Heute ab {von} Uhr offen"
+  data-status-zu="Gerade zu. {tag} ab {von} Uhr wieder offen"
+  data-heute-label="Heute">
+
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="wordmark" href="#start">Smash Rakete</a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation">
+        <svg class="nav-toggle__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+          <path class="nav-toggle__auf" d="M3 6h18M3 12h18M3 18h18" />
+          <path class="nav-toggle__zu" d="M5 5l14 14M19 5L5 19" />
+        </svg>
+        <span class="nav-toggle__label">Menü</span>
+      </button>
+
+      <nav id="hauptnavigation" class="site-nav" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="#karte">Karte</a></li>
+          <li><a href="#ueber-uns">Über uns</a></li>
+          <li><a href="#galerie">Galerie</a></li>
+          <li><a href="#zeiten">Zeiten</a></li>
+          <li><a href="#anfahrt">Anfahrt</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+          <li class="nav-cta"><a class="button" href="tel:+493023125000"><span>Jetzt bestellen</span> <span class="button__nummer">030 23125 000</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+
+    <!-- Startbereich: riesige Überschrift und ein freigestelltes Produktfoto -->
+    <section class="hero" id="start" aria-labelledby="hero-titel">
+      <div class="container hero__inner">
+        <h1 class="hero__titel" id="hero-titel">
+          <span class="hero__zeile">Smash</span>
+          <span class="hero__zeile">Rakete</span>
+        </h1>
+
+        <figure class="hero__bild media media--freigestellt">
+          <!-- Freigestelltes Foto: PNG mit transparentem Hintergrund -->
+          <img src="bilder/hero-burger.jpg" width="1600" height="1200"
+               style="--maske: url('bilder/hero-burger-maske.png')"
+               alt="Ein Cheeseburger im Sesambrötchen mit Patty und geschmolzenem Cheddar"
+               fetchpriority="high"
+               data-placeholder-file="bilder/hero-burger.jpg + hero-burger-maske.png (Freisteller-Maske) · 4:3, 1600 × 1200 px">
+        </figure>
+
+        <div class="hero__text">
+          <p class="hero__lead">Plattgedrückt, kross gebraten, ab in die Tüte. Sie rufen an, wir hauen das Fleisch auf die Platte.</p>
+          <p class="status" id="oeffnungsstatus" aria-live="polite" hidden></p>
+          <div class="hero__buttons">
+            <a class="button button--gross hero__bestellen" href="tel:+493023125000">
+              <span>Jetzt bestellen</span>
+              <span class="button__nummer">030 23125 000</span>
+            </a>
+            <a class="button button--zweit" href="#karte">Zur Karte</a>
+          </div>
+          <p class="hero__hinweis">Nur zum Mitnehmen. Bestellung per Telefon, Abholung im Laden.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Speisekarte: Raster mit Fotos und großen Preisen -->
+    <section class="section" id="karte" aria-labelledby="karte-titel">
+      <div class="container">
+        <div class="section__kopf">
+          <h2 id="karte-titel">Die Karte</h2>
+          <p>Alle Burger mit Smash-Patty aus Rind, im gebutterten Brioche. Vegetarisch geht auch.</p>
+        </div>
+
+        <h3 class="karte__gruppe" id="burger-titel">Burger</h3>
+        <ul class="karte__raster" aria-labelledby="burger-titel">
+          <li class="gericht">
+            <figure class="media media--karte"><img src="bilder/burger-countdown.jpg" width="1200" height="900" loading="lazy" alt="Cheeseburger im Brezelbrötchen mit geschmolzenem Käse"></figure>
+            <div class="gericht__text">
+              <h4 class="gericht__name">Countdown</h4>
+              <p class="gericht__info">Ein Patty, Cheddar, Zwiebeln, Gurke, Rakete-Soße. Der Klassiker.</p>
+            </div>
+            <p class="preis"><span class="sr-only">Preis: </span>8,90&nbsp;€</p>
+          </li>
+          <li class="gericht">
+            <figure class="media media--karte"><img src="bilder/burger-doppelstart.jpg" width="1200" height="900" loading="lazy" alt="Doppelter Burger mit zwei Patties, Käse, Ketchup und Tomate"></figure>
+            <div class="gericht__text">
+              <h4 class="gericht__name">Doppelstart</h4>
+              <p class="gericht__info">Zwei Patties, doppelt Cheddar, Senf, Ketchup. Für richtig Hunger.</p>
+            </div>
+            <p class="preis"><span class="sr-only">Preis: </span>11,40&nbsp;€</p>
+          </li>
+          <li class="gericht">
+            <figure class="media media--karte"><img src="bilder/burger-feuerschweif.jpg" width="1200" height="900" loading="lazy" alt="Burger mit knusprigem Belag, Gurken und rosa Soße auf bedrucktem Papier"></figure>
+            <div class="gericht__text">
+              <h4 class="gericht__name">Feuerschweif</h4>
+              <p class="gericht__info">Patty, Pepper Jack, Jalapeños, Chili-Mayo. Brennt ordentlich.</p>
+            </div>
+            <p class="preis"><span class="sr-only">Preis: </span>11,90&nbsp;€</p>
+          </li>
+          <li class="gericht">
+            <figure class="media media--karte"><img src="bilder/burger-bacon-orbit.jpg" width="1200" height="900" loading="lazy" alt="Doppelter Burger mit zwei Patties, Bacon und Salat im Brötchen"></figure>
+            <div class="gericht__text">
+              <h4 class="gericht__name">Bacon-Orbit</h4>
+              <p class="gericht__info">Patty, Bacon, Cheddar, Röstzwiebeln, BBQ-Soße.</p>
+            </div>
+            <p class="preis"><span class="sr-only">Preis: </span>12,40&nbsp;€</p>
+          </li>
+          <li class="gericht">
+            <figure class="media media--karte"><img src="bilder/burger-mondlandung.jpg" width="1200" height="900" loading="lazy" alt="Cheeseburger mit gebratenen Pilzen auf einem Holzteller"></figure>
+            <div class="gericht__text">
+              <h4 class="gericht__name">Mondlandung</h4>
+              <p class="gericht__info">Patty, gebratene Champignons, Emmentaler, Knoblauch-Mayo.</p>
+            </div>
+            <p class="preis"><span class="sr-only">Preis: </span>11,90&nbsp;€</p>
+          </li>
+          <li class="gericht">
+            <figure class="media media--karte"><img src="bilder/burger-gruene-zone.jpg" width="1200" height="900" loading="lazy" alt="Gemüse-Burger mit Avocado, Tomate und Salat"></figure>
+            <div class="gericht__text">
+              <h4 class="gericht__name">Grüne Zone <span class="marke">Vegetarisch</span></h4>
+              <p class="gericht__info">Gemüse-Patty, Avocado, Tomate, Salat, Rakete-Soße.</p>
+            </div>
+            <p class="preis"><span class="sr-only">Preis: </span>10,90&nbsp;€</p>
+          </li>
+        </ul>
+
+        <h3 class="karte__gruppe" id="beilagen-titel">Beilagen</h3>
+        <ul class="karte__raster karte__raster--klein" aria-labelledby="beilagen-titel">
+          <li class="gericht">
+            <figure class="media media--karte"><img src="bilder/beilage-pommes.jpg" width="1200" height="900" loading="lazy" alt="Pommes auf Backpapier, daneben ein Schälchen Ketchup"></figure>
+            <div class="gericht__text">
+              <h4 class="gericht__name">Pommes</h4>
+              <p class="gericht__info">Knusprig, mit Meersalz.</p>
+            </div>
+            <p class="preis"><span class="sr-only">Preis: </span>3,90&nbsp;€</p>
+          </li>
+          <li class="gericht">
+            <figure class="media media--karte"><img src="bilder/beilage-chili-cheese.jpg" width="1200" height="900" loading="lazy" alt="Pommes mit Käsesoße, Hackfleisch-Chili und Kräutern"></figure>
+            <div class="gericht__text">
+              <h4 class="gericht__name">Chili-Cheese-Pommes</h4>
+              <p class="gericht__info">Mit Käsesoße und Jalapeños.</p>
+            </div>
+            <p class="preis"><span class="sr-only">Preis: </span>5,90&nbsp;€</p>
+          </li>
+          <li class="gericht">
+            <figure class="media media--karte"><img src="bilder/beilage-suesskartoffel.jpg" width="1200" height="900" loading="lazy" alt="Süßkartoffel-Pommes auf einem Teller mit hellem Dip"></figure>
+            <div class="gericht__text">
+              <h4 class="gericht__name">Süßkartoffel-Pommes</h4>
+              <p class="gericht__info">Mit Limetten-Mayo.</p>
+            </div>
+            <p class="preis"><span class="sr-only">Preis: </span>4,90&nbsp;€</p>
+          </li>
+          <li class="gericht">
+            <figure class="media media--karte"><img src="bilder/beilage-onion-rings.jpg" width="1200" height="900" loading="lazy" alt="Frittierte Zwiebelringe mit einem Dip"></figure>
+            <div class="gericht__text">
+              <h4 class="gericht__name">Onion Rings</h4>
+              <p class="gericht__info">Acht Stück, im Bierteig.</p>
+            </div>
+            <p class="preis"><span class="sr-only">Preis: </span>4,50&nbsp;€</p>
+          </li>
+        </ul>
+
+        <h3 class="karte__gruppe" id="shakes-titel">Shakes</h3>
+        <ul class="karte__raster karte__raster--drei" aria-labelledby="shakes-titel">
+          <li class="gericht">
+            <figure class="media media--karte"><img src="bilder/shake-vanille.jpg" width="1200" height="900" loading="lazy" alt="Heller Milchshake mit Sahne und bunten Streuseln"></figure>
+            <div class="gericht__text">
+              <h4 class="gericht__name">Vanille</h4>
+              <p class="gericht__info">Mit echter Vanille. 0,4&nbsp;l.</p>
+            </div>
+            <p class="preis"><span class="sr-only">Preis: </span>4,90&nbsp;€</p>
+          </li>
+          <li class="gericht">
+            <figure class="media media--karte"><img src="bilder/shake-schoko.jpg" width="1200" height="900" loading="lazy" alt="Schoko-Milchshake mit Sahne, Schokosoße und gestreiftem Strohhalm"></figure>
+            <div class="gericht__text">
+              <h4 class="gericht__name">Schoko</h4>
+              <p class="gericht__info">Dunkel und dick. 0,4&nbsp;l.</p>
+            </div>
+            <p class="preis"><span class="sr-only">Preis: </span>4,90&nbsp;€</p>
+          </li>
+          <li class="gericht">
+            <figure class="media media--karte"><img src="bilder/shake-erdnuss-karamell.jpg" width="1200" height="900" loading="lazy" alt="Milchshake mit Sahne und Karamellsoße"></figure>
+            <div class="gericht__text">
+              <h4 class="gericht__name">Erdnuss-Karamell</h4>
+              <p class="gericht__info">Salziges Karamell, Erdnussbutter. 0,4&nbsp;l.</p>
+            </div>
+            <p class="preis"><span class="sr-only">Preis: </span>5,40&nbsp;€</p>
+          </li>
+        </ul>
+
+        <p class="karte__fuss">Allergene und Zusatzstoffe? Fragen Sie am Telefon, wir sagen es Ihnen.</p>
+      </div>
+    </section>
+
+    <!-- Über uns -->
+    <section class="section" id="ueber-uns" aria-labelledby="ueber-titel">
+      <div class="container split">
+        <div class="split__text">
+          <h2 id="ueber-titel">Platt ist Programm</h2>
+          <p>Wir drücken jede Kugel Hackfleisch auf der heißen Platte flach. Fest. Das gibt Kruste, und Kruste gibt Geschmack.</p>
+          <p>Kein Lieferdienst, kein Schnickschnack. Sie rufen an, wir braten, Sie holen ab.</p>
+          <ol class="ablauf" aria-label="So bestellen Sie">
+            <li><span class="ablauf__nr" aria-hidden="true">1</span><span><strong>Anrufen</strong> und bestellen.</span></li>
+            <li><span class="ablauf__nr" aria-hidden="true">2</span><span><strong>Abholzeit</strong> von uns hören.</span></li>
+            <li><span class="ablauf__nr" aria-hidden="true">3</span><span><strong>Abholen</strong>, heiß und fertig.</span></li>
+          </ol>
+        </div>
+        <figure class="media media--hoch split__bild">
+          <img src="bilder/ueber-uns.jpg" width="1200" height="1500" loading="lazy"
+               alt="Ein plattgedrückter Patty mit geschmolzenem Käse, daneben Kartoffelstücke">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Galerie -->
+    <section class="section" id="galerie" aria-labelledby="galerie-titel">
+      <div class="container">
+        <div class="section__kopf">
+          <h2 id="galerie-titel">Galerie</h2>
+          <p>Platte, Tüte, Tresen. Mehr gibt es nicht zu sehen.</p>
+        </div>
+        <ul class="galerie">
+          <li><figure class="media media--quadrat"><img src="bilder/galerie-platte.jpg" width="1200" height="1200" loading="lazy" alt="Zwei Patties auf dem Grill, eines wird gerade mit dem Spatel gewendet"></figure></li>
+          <li><figure class="media media--quadrat"><img src="bilder/galerie-burger.jpg" width="1200" height="1200" loading="lazy" alt="Eine Hand hält einen Cheeseburger vor einer weißen Wand"></figure></li>
+          <li><figure class="media media--quadrat"><img src="bilder/galerie-pommes.jpg" width="1200" height="1200" loading="lazy" alt="Pommes in einer Papiertüte mit Ketchup auf gelbem Grund"></figure></li>
+          <li><figure class="media media--quadrat"><img src="bilder/galerie-shake.jpg" width="1200" height="1200" loading="lazy" alt="Ein Keks-Milchshake mit Sahne und Schokosoße"></figure></li>
+          <li><figure class="media media--quadrat"><img src="bilder/galerie-tresen.jpg" width="1200" height="1200" loading="lazy" alt="Am Tresen: Eine Kundin bezahlt, daneben steht ein Burger zum Mitnehmen bereit"></figure></li>
+          <li><figure class="media media--quadrat"><img src="bilder/galerie-tuete.jpg" width="1200" height="1200" loading="lazy" alt="Burger und Pommes in einer braunen Papiertüte"></figure></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Öffnungszeiten und Anfahrt -->
+    <section class="section" id="zeiten" aria-labelledby="zeiten-titel">
+      <div class="container zeiten-anfahrt">
+        <div>
+          <h2 id="zeiten-titel">Öffnungszeiten</h2>
+          <table class="zeiten" id="zeiten-tabelle" data-letzte-bestellung="15">
+            <caption class="sr-only">Öffnungszeiten der Smash Rakete</caption>
+            <tbody>
+              <tr data-days="1"><th scope="row">Montag</th><td data-von="11:30" data-bis="22:00">11:30–22 Uhr</td></tr>
+              <tr data-days="2"><th scope="row">Dienstag</th><td data-von="11:30" data-bis="22:00">11:30–22 Uhr</td></tr>
+              <tr data-days="3"><th scope="row">Mittwoch</th><td data-von="11:30" data-bis="22:00">11:30–22 Uhr</td></tr>
+              <tr data-days="4"><th scope="row">Donnerstag</th><td data-von="11:30" data-bis="22:00">11:30–22 Uhr</td></tr>
+              <tr data-days="5"><th scope="row">Freitag</th><td data-von="11:30" data-bis="23:00">11:30–23 Uhr</td></tr>
+              <tr data-days="6"><th scope="row">Samstag</th><td data-von="11:30" data-bis="23:00">11:30–23 Uhr</td></tr>
+              <tr data-days="0"><th scope="row">Sonntag</th><td data-von="12:00" data-bis="21:00">12–21 Uhr</td></tr>
+            </tbody>
+          </table>
+          <p class="zeiten__hinweis">Letzte Bestellung 15 Minuten vor Schluss.</p>
+        </div>
+
+        <div id="anfahrt">
+          <h2 id="anfahrt-titel">Anfahrt</h2>
+          <address class="anfahrt__adresse">Musterstraße 1<br>12345 Musterstadt</address>
+          <div class="karte-platzhalter" role="img" aria-label="Platzhalter für den Kartenausschnitt mit dem Standort Musterstraße 1">
+            <svg class="karte-platzhalter__pin" viewBox="0 0 24 32" width="36" height="48" aria-hidden="true" focusable="false"><path d="M12 30s10-10.5 10-18A10 10 0 0 0 2 12c0 7.5 10 18 10 18z"/><circle cx="12" cy="12" r="3.5"/></svg>
+            <span class="karte-platzhalter__label">Karte folgt</span>
+            <span>Hier kommt ein Kartenausschnitt hin. Ohne Cookies, ohne externen Dienst.</span>
+          </div>
+          <p>Abholung direkt am Tresen. Einfach Namen sagen.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontakt -->
+    <section class="section kontakt" id="kontakt" aria-labelledby="kontakt-titel">
+      <div class="container">
+        <h2 id="kontakt-titel">Hunger? Anrufen.</h2>
+        <a class="kontakt__nummer" href="tel:+493023125000"><span class="sr-only">Telefon: </span>030 23125 000</a>
+        <p class="kontakt__text">Bestellen Sie per Telefon und holen Sie ab: Smash Rakete, Musterstraße 1, 12345 Musterstadt.</p>
+        <a class="button button--gross kontakt__button" href="tel:+493023125000">Jetzt bestellen</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bestellbutton mobil immer unten sichtbar -->
+  <nav class="bestellleiste" aria-label="Bestellen">
+    <a class="button" href="tel:+493023125000"><span>Jetzt bestellen</span> <span class="button__nummer">030 23125 000</span></a>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div>
+        <p class="footer__name">Smash Rakete</p>
+        <p>Musterstraße 1, 12345 Musterstadt</p>
+        <p><a href="tel:+493023125000">030 23125 000</a></p>
+      </div>
+      <ul class="footer__links">
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+      </ul>
+    </div>
+    <p class="container footer__demo">Demo-Website von Jelkdigital. Der gezeigte Betrieb ist erfunden.</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
