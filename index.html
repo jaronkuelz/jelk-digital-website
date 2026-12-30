@@ -323,6 +323,111 @@
     .faq-raster { grid-template-columns: 0.8fr 1.2fr; gap: 100px; }
     .kontakt-raster { grid-template-columns: 1fr 1fr; gap: 100px; align-items: start; }
   }
+
+  /* ---------- Menü mit drei Strichen (bis Tablet) ---------- */
+  .menue-knopf { display: none; }
+  .menue { position: fixed; inset: 0; z-index: 49; display: flex; flex-direction: column; justify-content: space-between; gap: 30px; padding: calc(var(--kopfhoehe) + 26px) 22px 34px; overflow-y: auto; overscroll-behavior: contain; background: var(--schwarz); color: var(--elfenbein); visibility: hidden; opacity: 0; transition: opacity 0.3s, visibility 0.3s; }
+  .menue.offen { visibility: visible; opacity: 1; }
+  .menue ul { list-style: none; }
+  .menue li a { display: block; padding: 13px 0; border-bottom: 1px solid var(--linie-dunkel); font-family: var(--serif); font-size: 2.1rem; font-weight: 300; line-height: 1.15; text-decoration: none; }
+  .menue .btn { width: 100%; }
+  .menue-klein { display: flex; gap: 26px; margin-top: 14px; font-size: 0.9rem; color: var(--leise-dunkel); }
+  .menue-klein a { padding: 10px 0; text-decoration: none; }
+  .tipp, .stimmung, .hinter { display: none; }
+  @keyframes einblende { from { opacity: 0; } }
+
+  @media (min-width: 1000px) { .menue { display: none; } }
+
+  @media (max-width: 999px) {
+    .nav { gap: 8px; }
+    .nav .btn-rand { margin-left: auto; min-height: 44px; }
+    .logo { display: inline-flex; align-items: center; min-height: 44px; }
+    header.offen { background: var(--schwarz); border-bottom-color: var(--linie-dunkel); }
+    header.offen .logo { opacity: 1; pointer-events: auto; }
+    .menue-knopf { display: grid; place-content: center; gap: 6px; width: 44px; height: 44px; margin-right: -10px; background: none; border: 0; color: var(--elfenbein); cursor: pointer; }
+    .menue-knopf i { display: block; width: 23px; height: 1.5px; background: currentColor; transition: transform 0.3s, opacity 0.2s; }
+    .offen .menue-knopf i:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .offen .menue-knopf i:nth-child(2) { opacity: 0; }
+    .offen .menue-knopf i:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+    .blicke { pointer-events: auto; cursor: pointer; }   /* Tippen auf die Bilder öffnet die gezeigte Website */
+    .tipp { display: block; margin-top: 8px; font-size: 0.92rem; color: var(--leise-dunkel); }
+    /* größere Tippflächen, ohne dass man es sieht */
+    .link-pfeil, footer nav a { position: relative; }
+    .link-pfeil::after, footer nav a::after { content: ""; position: absolute; inset: -11px -10px; }
+  }
+
+  /* ---------- Nur Handy ---------- */
+  @media (max-width: 699px) {
+    .aussage { display: none; }   /* der große Satz erscheint erst ab Tablet */
+    .hero { padding-top: calc(var(--kopfhoehe) + 14px); padding-bottom: 30px; }
+    .hero-raster { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .laptop { width: 107%; margin-left: -4px; }
+    .hero-knoepfe { flex-direction: column; align-items: stretch; gap: 18px; }
+    .hero-knoepfe .link-pfeil { align-self: center; }
+
+    /* Beispiele: große Computer-Ansicht, davor die Handy-Ansicht */
+    .namen-fenster { padding: calc(var(--kopfhoehe) + 14px) 0 34px; gap: 16px; }
+    .blicke { position: relative; display: block; width: min(100% - 44px, 50svh); }
+    .blick-2 { width: 91%; }
+    .blick-1 { position: absolute; z-index: 2; right: 0; bottom: -18px; width: 27%; aspect-ratio: 390 / 740; border-radius: 9px; box-shadow: 0 0 0 3px #1d1d20, 0 14px 30px rgb(0 0 0 / 0.6); }
+    .namen-liste { margin-top: 20px; }
+    .namen-liste a { font-size: clamp(34px, (100svh - 425px) / 6.9, 13.8vw); padding-bottom: 17px; }
+    .besuchen { font-size: 0.86rem; bottom: -3px; color: #F0D9A8; }
+    .besuchen::after { content: ""; position: absolute; inset: -8px -12px; }
+    .namen-liste li:has(.aktiv) ~ li a { transform: translateY(0.5em); }
+
+    /* Preis: gleiche Inhalte, weniger Höhe */
+    #preis { padding: 72px 0; }
+    .preis-raster { gap: 30px; }
+    .preis-anker { margin-top: 18px; }
+    .preis-zahl { font-size: 5.2rem; margin: 4px 0 10px; }
+    .vorschau { margin-top: 26px; padding: 22px 20px; }
+    .vorschau h3 { font-size: 1.6rem; }
+    .vorschau p { margin-bottom: 16px; line-height: 1.55; }
+    .vorschau .btn { width: 100%; }
+    .inklusive li { gap: 13px; padding: 10px 0; font-size: 0.97rem; line-height: 1.45; }
+    .einmal { margin-top: 16px; line-height: 1.55; }
+
+    /* Start: großer Laptop, der rechts aus dem Bild ragt, dazu nur Satz und Knopf */
+    .laptop { width: 132%; margin-left: -8px; }
+    .hero-raster { gap: 30px; }
+    .hero-angebot, .hero-knoepfe .link-pfeil { display: none; }
+    .hero-satz { font-family: var(--serif); font-size: 1.75rem; font-weight: 400; line-height: 1.2; }
+
+    /* Alles linksbündig, nur die Stilnamen bleiben mittig */
+    .namen-kopf, .individuell { text-align: left; }
+    .namen-kopf .kicker::after { display: none; }
+    .individuell { padding-bottom: 56px; border-bottom: 0; }
+
+    /* Foto des gewählten Stils hinter den Namen */
+    .hinter { display: block; position: absolute; inset: 0; z-index: 0; border-radius: 0; pointer-events: none; }
+    .hinter img { object-position: 60% 50%; }
+    .hinter img.an { animation: einblende 0.7s ease both; }
+    .hinter::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, var(--schwarz) 22%, rgb(10 10 11 / 0.58) 48%, rgb(10 10 11 / 0.5) 82%, var(--schwarz)); }
+    .namen-kopf { position: relative; z-index: 1; }
+    .gewaehlt .namen-liste a { opacity: 0.62; }
+    .gewaehlt .namen-liste a.aktiv { opacity: 1; }
+    .namen-liste a { text-shadow: 0 1px 18px rgb(0 0 0 / 0.55); }
+
+    /* Foto über die ganze Breite, bewegt sich beim Scrollen leicht (--fahrt: -1 bis 1) */
+    .stimmung { display: block; height: 78svh; overflow: hidden; background: var(--schwarz); }
+    .stimmung img { width: 100%; height: 118%; object-fit: cover; object-position: 50% 60%; transform: translateY(calc(-7.6% + var(--fahrt, 0) * 7.6%)); }
+
+    /* Preis: große Zahl */
+    #preis .preis-fakten b { display: block; }
+    #preis .preis-zahl { font-size: 10.5rem; line-height: 0.85; letter-spacing: -0.03em; margin: 14px 0 22px -6px; }
+    #preis .preis-zahl .euro { font-size: 0.42em; vertical-align: 0.95em; }
+    #preis .preis-zahl small { letter-spacing: 0; margin-left: 2px; }
+  }
+  /* Handys mit wenig sichtbarer Höhe (Browserleiste): Start enger, damit der Knopf im ersten Bild bleibt */
+  @media (max-width: 699px) and (max-height: 740px) {
+    .hero { padding-top: calc(var(--kopfhoehe) + 2px); padding-bottom: 22px; }
+    .hero-raster { gap: 16px; }
+    .jelk { font-size: 27vw; }
+    .laptop { width: min(116%, 62svh); }
+    .hero-satz { font-size: 1.6rem; }
+    .hero-knoepfe { margin-top: 18px; }
+  }
 </style>
 </head>
 <body>
@@ -337,8 +442,24 @@
       <li><a href="#faq">Fragen</a></li>
     </ul>
     <a href="#kontakt" class="btn btn-rand btn-klein">Anfragen</a>
+    <button class="menue-knopf" id="menue-knopf" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menue"><i></i><i></i><i></i></button>
   </div>
 </header>
+
+<!-- Menü mit drei Strichen (Handy und Tablet) -->
+<nav class="menue" id="menue" aria-label="Menü">
+  <ul>
+    <li><a href="#beispiele">Beispiele</a></li>
+    <li><a href="#preis">Preis</a></li>
+    <li><a href="#ablauf">Ablauf</a></li>
+    <li><a href="#faq">Fragen</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <div>
+    <a href="https://tally.so/r/RW4P9l" class="btn" target="_blank" rel="noopener">Kostenlose Vorschau</a>
+    <div class="menue-klein"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></div>
+  </div>
+</nav>
 
 <main id="start">
 
@@ -394,9 +515,18 @@
   <!-- Aufnahmen: bilder/beispiel-*.jpg – nach Änderungen an einem Beispiel neu aufnehmen. Reihenfolge der Bilder = Reihenfolge der Namen -->
   <section id="beispiele" class="namen">
     <div class="namen-fenster">
+      <!-- Fotos hinter den Namen, nur am Handy. Reihenfolge = Reihenfolge der Namen -->
+      <div class="blick hinter" aria-hidden="true">
+        <img src="beispiele/gemuetlich/8.webp" alt="" loading="lazy" decoding="async">
+        <img src="bilder/hinter-traditionell.jpg" alt="" loading="lazy" decoding="async">
+        <img src="bilder/hinter-elegant.jpg" alt="" loading="lazy" decoding="async">
+        <img src="bilder/hinter-frech.jpg" alt="" loading="lazy" decoding="async">
+        <img src="bilder/hinter-klar.jpg" alt="" loading="lazy" decoding="async">
+      </div>
       <div class="container namen-kopf">
         <span class="kicker">Beispiele</span>
         <h2>So könnte <em>deine</em> Website aussehen.</h2>
+        <p class="tipp">Tippe auf einen Stil.</p>
       </div>
       <div class="blicke" aria-hidden="true">
         <div class="blick blick-1">
@@ -431,6 +561,9 @@
     </div>
   </section>
   <p class="individuell">Jede Website wird individuell für deinen Laden gestaltet – mit deinen Fotos, deiner Karte und deinem Stil.</p>
+
+  <!-- Foto nur am Handy, Nachweis: bilder/BILDNACHWEIS.md -->
+  <div class="stimmung" id="stimmung" aria-hidden="true"><img src="bilder/stimmung.jpg" alt="" loading="lazy" decoding="async"></div>
 
   <!-- ========== 3. PREIS (dunkel) ========== -->
   <section id="preis" class="dunkel">
@@ -615,6 +748,24 @@
   window.addEventListener("scroll", pruefeKopf, { passive: true });
   pruefeKopf();
 
+  // Menü mit drei Strichen (Handy und Tablet)
+  const menue = document.getElementById("menue");
+  const menueKnopf = document.getElementById("menue-knopf");
+  const schalteMenue = (auf) => {
+    menue.classList.toggle("offen", auf);
+    kopf.classList.toggle("offen", auf);
+    menueKnopf.setAttribute("aria-expanded", auf);
+    menueKnopf.setAttribute("aria-label", auf ? "Menü schließen" : "Menü öffnen");
+    document.documentElement.style.overflow = auf ? "hidden" : "";
+    document.querySelector("main").inert = document.querySelector("footer").inert = auf;
+  };
+  menueKnopf.addEventListener("click", () => schalteMenue(!menue.classList.contains("offen")));
+  [menue, kopf].forEach((e) => e.addEventListener("click", (k) => { if (k.target.closest("a")) schalteMenue(false); }));
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menue.classList.contains("offen")) { schalteMenue(false); menueKnopf.focus(); }
+  });
+  window.matchMedia("(min-width: 1000px)").addEventListener("change", () => schalteMenue(false));
+
   const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)");
   const klemme = (x) => Math.min(1, Math.max(0, x));
 
@@ -634,6 +785,15 @@
       laptop.style.setProperty("--my", (1 - e.clientY / innerHeight * 2).toFixed(3));
     }, { passive: true });
   }
+
+  // Foto am Handy fährt beim Scrollen leicht mit
+  const stimmung = document.getElementById("stimmung");
+  const fahreFoto = () => {
+    if (ruhig.matches || !stimmung.offsetHeight) return;
+    const r = stimmung.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    stimmung.style.setProperty("--fahrt", (1 - 2 * klemme((innerHeight - r.top) / (innerHeight + r.height))).toFixed(4));
+  };
 
   // Großer Satz: Wörter werden beim Scrollen nacheinander dunkel
   const aussage = document.getElementById("aussage");
@@ -683,6 +843,8 @@
     n.addEventListener("focus", () => { if (n.matches(":focus-visible")) zeige(i); });
     n.addEventListener("click", (e) => { if (zeiger !== "mouse" && e.detail && i !== aktiv) { e.preventDefault(); zeige(i); } });
   });
+  // Handy und Tablet: Tippen auf die Bilder öffnet die Website, die gerade zu sehen ist
+  galerie.querySelector(".blicke").addEventListener("click", () => namen[aktiv].click());
   zeige(0);   // am Anfang ist nur das erste Design hell
   // Die Namen klappen Buchstabe für Buchstabe auf, sobald der Abschnitt ins Bild kommt
   if (!ruhig.matches) {
@@ -710,7 +872,7 @@
     if (gleitet) requestAnimationFrame(gleite);
   };
   window.addEventListener("wheel", (e) => {
-    if (ruhig.matches || e.defaultPrevented || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.target.closest(".unterseite")) return;
+    if (ruhig.matches || e.defaultPrevented || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.target.closest(".unterseite, .menue")) return;
     e.preventDefault();
     if (!gleitet) { ziel = jetzt = scrollY; }
     ziel += e.deltaY * (e.deltaMode === 1 ? 34 : e.deltaMode === 2 ? innerHeight : 1);
@@ -723,7 +885,7 @@
   window.addEventListener("scroll", () => {
     if (wartet) return;
     wartet = true;
-    requestAnimationFrame(() => { wartet = false; faerbeSatz(); pruefeMaus(); klappeLaptop(); });
+    requestAnimationFrame(() => { wartet = false; faerbeSatz(); pruefeMaus(); klappeLaptop(); fahreFoto(); });
   }, { passive: true });
   faerbeSatz();
 

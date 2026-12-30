@@ -6,6 +6,7 @@
 - Impressum und Datenschutz stehen in `index.html` (Hosting: GitHub Pages, Domain + Mail: Variomedia).
 - Anfragen laufen über den Tally-Fragebogen https://tally.so/r/RW4P9l (Knopf „Kostenlose Vorschau“ im Startbereich, „Zum Formular“ im Preis-Kasten, Kachel im Kontakt-Bereich). Kontakt sonst nur per E-Mail; WhatsApp und Telefon sind nicht mehr auf der Seite (Telefon nur noch in Impressum und Datenschutz).
 - Beispiele: große Namen in der Liste `#namen` in `index.html`. Die Namen sind die Stile (Gemütlich, Traditionell …). Beim Drüberfahren mit der Maus (am Handy: Antippen) wird ein Name größer und links/rechts erscheinen Ausschnitte (`.blicke`, gleiche Reihenfolge wie die Namen). Aufnahmen: `bilder/beispiel-*.jpg`, `-handy.jpg` und `-ausschnitt.jpg`, bei Änderungen am Beispiel neu aufnehmen.
+- Handy und Tablet: Menü mit drei Strichen (`#menue`, `schalteMenue`), alle Handy-Anpassungen stehen am Ende des CSS unter „Nur Handy“. Der große Satz (`.aussage`) ist am Handy ausgeblendet, dafür gibt es dort das Foto `.stimmung`; hinter den Stilnamen liegt am Handy das Foto des gewählten Stils (`.hinter`, `bilder/hinter-*.jpg`).
 - Weiches Scrollen mit dem Mausrad: Stärke über `NACHGLEITEN` im Script.
   - Elegant = `beispiele/elegant/` (Noctelle, eigene Schriften und Bilder, Bildnachweis in `bilder/BILDNACHWEIS.md`).
   - Gemütlich = `beispiele/gemuetlich/` (Café Milchmond, Stil „Gemütlich“, eigene Schriften und Bilder, Bildnachweis in `bilder/BILDNACHWEIS.md`; Bilder mit `-klein.jpg` sind Handy-Fassungen).
