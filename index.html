@@ -24,6 +24,7 @@
 <meta property="og:image:alt" content="JELK Digital – Websites für Cafés und Restaurants, 49 € im Monat">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="bilder/beispiel-elegant.jpg" as="image">
 <link rel="stylesheet" href="fonts/schriften.css">
 <!-- Firmendaten für Google (strukturierte Daten) -->
 <script type="application/ld+json">
@@ -130,69 +131,74 @@
   .nav-links a:hover { color: var(--elfenbein); }
   .nav .btn-rand { color: var(--gold); border-color: rgba(212, 175, 106, 0.5); }
 
-  /* ---------- Geräte-Rahmen für die Beispiele ---------- */
-  .browser { background: #1C1C1F; border-radius: 12px; overflow: hidden; box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06); }
-  .browser-leiste { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; }
-  .browser-leiste i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); }
-  .browser-leiste span { margin-left: 14px; flex: 1; max-width: 260px; height: 18px; border-radius: 6px; background: rgba(255, 255, 255, 0.07); color: rgba(255, 255, 255, 0.5); font-size: 10px; line-height: 18px; padding: 0 10px; white-space: nowrap; overflow: hidden; }
-  .bildschirm { position: relative; overflow: hidden; background: #fff; }
-  .bildschirm iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; transform: scale(var(--s, 0.3)); pointer-events: none; }
-  .bildschirm img { width: 100%; height: 100%; object-fit: cover; object-position: top; }   /* Screenshots im Hero (statt Live-Seiten → lädt viel schneller) */
-  .browser .bildschirm { aspect-ratio: 16 / 10; }
-  .browser .bildschirm iframe { width: 1280px; height: 800px; }
-  .handy { background: #050505; border-radius: 38px; padding: 9px; box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.1); }
-  .handy .bildschirm { aspect-ratio: 390 / 844; border-radius: 30px; }
-  .handy .bildschirm iframe { width: 390px; height: 844px; }
-
-  /* ---------- 1. Hero ---------- */
-  .hero { position: relative; overflow: hidden; background: var(--schwarz); color: var(--elfenbein); padding: calc(var(--kopfhoehe) + 4px) 0 0; }
-  .hero::before { /* sanfter goldener Schein hinter dem Schriftzug */
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(ellipse 50% 45% at 78% 40%, rgba(212, 175, 106, 0.13), transparent 70%);
-  }
-  .hero-text { position: relative; z-index: 3; text-align: right; margin-top: -40px; padding-bottom: 56px; }
-  .marke { font-family: var(--serif); font-weight: 300; line-height: 1.05; letter-spacing: -0.01em; }   /* großer Schriftzug – bewusst kein h1, die h1 ist der Satz darunter (besser für Google) */
-  .jelk { display: block; font-family: var(--serif); font-weight: 300; font-size: 31vw; line-height: 0.8; letter-spacing: 0.02em; color: var(--elfenbein); margin-right: -0.04em; }
-  .digital { display: flex; align-items: center; justify-content: flex-end; gap: 16px; margin-top: 18px; font-size: 0.78rem; font-weight: 300; letter-spacing: 0.62em; color: var(--gold); text-transform: uppercase; margin-right: -0.62em; }
-  .digital::before { content: ""; width: 56px; height: 1px; background: var(--gold); opacity: 0.7; }
-  .hero-satz { font-family: var(--sans); font-size: 1.05rem; font-weight: 300; line-height: 1.7; letter-spacing: 0; color: var(--elfenbein); margin: 30px 0 0 auto; max-width: 340px; }
-  .hero-angebot { font-size: 0.95rem; font-weight: 300; color: var(--leise-dunkel); margin: 10px 0 30px auto; max-width: 340px; }
+  /* ---------- 1. Hero: Schriftzug und Laptop mit einer Beispiel-Website ---------- */
+  .hero { overflow: hidden; background: var(--schwarz); color: var(--elfenbein); min-height: 100vh; min-height: 100svh; padding: calc(var(--kopfhoehe) + 24px) 0 40px; display: flex; align-items: center; }
+  .hero-raster { display: grid; gap: 30px; }
+  .marke { font-family: var(--serif); font-weight: 300; line-height: 1.05; }   /* großer Schriftzug – bewusst kein h1, die h1 ist der Satz darunter (besser für Google) */
+  .jelk { display: block; font-weight: 300; font-size: 32vw; line-height: 0.8; letter-spacing: 0.02em; margin: 0 0 0.25em 0.06em; }
+  .digital { display: flex; align-items: center; gap: 16px; font-family: var(--sans); font-size: 0.78rem; font-weight: 400; letter-spacing: 0.5em; color: var(--gold); text-transform: uppercase; }
+  .digital::after { content: ""; width: 56px; height: 1px; background: var(--gold); opacity: 0.7; }
+  .hero-satz { font-family: var(--sans); font-size: 1.12rem; font-weight: 400; line-height: 1.6; letter-spacing: 0; max-width: 420px; }
+  .hero-angebot { font-size: 0.97rem; color: rgba(244, 241, 234, 0.82); margin-top: 6px; max-width: 420px; }
   .hero-angebot b { font-weight: 500; color: var(--gold); }
-  .hero-knoepfe { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 14px 24px; }
-  .hero-knoepfe .link-pfeil { color: var(--elfenbein); border-color: rgba(244, 241, 234, 0.35); }
+  .hero-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 24px; }
+  .hero-knoepfe .link-pfeil { border-color: rgba(244, 241, 234, 0.45); }
+  /* 3D-Laptop: --b Breite, --h Höhe des Deckels, --t Tiefe der Tastatur, --d Dicke. Drehung in .laptop-3d.
+     Gehäuse und Deckel bestehen aus dünnen Schichten übereinander, dadurch sind die Ecken wirklich rund. */
+  .laptop { container-type: inline-size; aspect-ratio: 100 / 72; }
+  .laptop-3d { --b: 71cqw; --h: 45.8cqw; --t: 46.3cqw; --d: 1.5cqw; position: relative; width: var(--b); height: var(--h); margin: 4cqw 0 0 21cqw; transform-style: preserve-3d; transform-origin: 50% 100%; transform: perspective(210cqw) rotateX(calc(-17deg + var(--my, 0) * 3deg)) rotateY(calc(-27deg + var(--mx, 0) * 5deg)); transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .laptop-deckel { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 100%; transform: rotateX(calc(13deg - var(--zu, 0) * 102.8deg)); animation: aufklappen 1.6s 0.25s cubic-bezier(0.3, 0.7, 0.2, 1) backwards; }
+  .laptop-deckel > * { position: absolute; inset: 0; border-radius: 2cqw 2cqw 0.8cqw 0.8cqw; }
+  .laptop-deckel > i { background: linear-gradient(90deg, #77777c, #a9a9ae 60%, #5c5c61); transform: translateZ(calc(var(--n) * -0.14cqw)); }
+  .laptop-schirm { padding: 0.95cqw; background: #050506; box-shadow: inset 0 0 0 0.16cqw #3a3a3e; overflow: hidden; backface-visibility: hidden; }
+  .laptop-schirm img { width: 100%; height: auto; border-radius: 1.1cqw 1.1cqw 0 0; }
+  .laptop-schirm::before { content: ""; position: absolute; z-index: 1; top: 0.32cqw; left: 50%; width: 0.36cqw; height: 0.36cqw; border-radius: 50%; background: #1d2430; box-shadow: 0 0 0 0.08cqw #17171a; }
+  .laptop-schirm::after { content: ""; position: absolute; inset: 0; background: linear-gradient(112deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.035) 30%, transparent 30.4%, transparent 62%, rgb(255 255 255 / 0.03) 62.4%, transparent 82%); }
+  .laptop-boden { position: absolute; top: 100%; left: 0; width: var(--b); height: var(--t); transform-origin: 0 0; transform: rotateX(90deg); transform-style: preserve-3d; }
+  .laptop-boden > * { position: absolute; inset: 0; border-radius: 0.8cqw 0.8cqw 2.4cqw 2.4cqw; }
+  .laptop-boden > i { transform: translateZ(calc(var(--n) * var(--d) / -10)); background: linear-gradient(90deg, #b9b9be, #a4a4a9 30%, #c9c9cd 62%, #97979c 90%, #4e4e53 98%); filter: brightness(calc(1.12 - var(--n) * 0.075)); }
+  .laptop-tasten { overflow: hidden; background: linear-gradient(200deg, #77777c, #9d9da2 38%, #bcbcc1 70%, #a8a8ad); box-shadow: inset 0 0 0 0.12cqw rgb(255 255 255 / 0.5); }
+  .laptop-tasten svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .laptop-tasten::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(8 8 10 / 0.5), rgb(120 62 24 / 0.17) 14%, transparent 52%); }   /* Schatten am Scharnier, warmer Schein des Bildschirms */
+  .laptop-boden > .laptop-licht { inset: -30% -28% -34%; border-radius: 0; transform: translateZ(calc(var(--d) * -1.5)); background: radial-gradient(closest-side, rgb(0 0 0 / 0.95) 52%, transparent 74%), radial-gradient(closest-side, rgb(226 160 112 / 0.2) 40%, rgb(226 160 112 / 0.07) 72%, transparent); }
+  .laptop-scharnier { position: absolute; left: 9%; right: 9%; bottom: -0.35cqw; height: 0.9cqw; border-radius: 0.4cqw; background: linear-gradient(180deg, #1c1c1f, #3b3b40 45%, #0c0c0e); transform: translateZ(0.12cqw); }
+  @keyframes aufklappen { from { transform: rotateX(-89deg); } }
 
-  .buehne { position: relative; z-index: 1; height: 330px; margin-top: 0; perspective: 1800px; pointer-events: none; }
-  .buehne::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, var(--schwarz) 100%); }
-  .schwebe { position: absolute; animation: schweben 9s ease-in-out infinite alternate; }
-  .schwebe > div { transform: rotateY(16deg) rotateX(7deg) rotateZ(-2deg); transform-style: preserve-3d; }
-  .m1 { width: 70%; left: -14%; top: 0; opacity: 0.4; filter: blur(1.5px); animation-delay: -3s; }
-  .m2 { width: 82%; left: 6%; top: 70px; opacity: 0.92; animation-delay: -6s; }
-  .m3 { width: 30%; right: 3%; top: 20px; animation-duration: 7s; }
-  .m3 > div { transform: rotateY(-10deg) rotateX(5deg) rotateZ(3deg); }
-  @keyframes schweben { from { translate: 0 0; } to { translate: 0 -14px; } }
 
-  /* ---------- 2. Beispiele ---------- */
-  .beispiele-kopf { display: grid; gap: 28px; margin-bottom: 44px; }
-  .tabs { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 6px; border: 1px solid var(--linie-hell); border-radius: 999px; align-self: end; justify-self: start; }
-  .tabs button { font: inherit; font-size: 0.88rem; font-weight: 500; padding: 10px 20px; border: 0; border-radius: 999px; background: transparent; color: var(--leise-hell); cursor: pointer; transition: background 0.25s, color 0.25s; }
-  .tabs button[aria-selected="true"] { background: var(--tinte); color: var(--elfenbein); }
-  .vitrine { position: relative; padding-right: 0; }
-  .vitrine .browser { box-shadow: 0 50px 100px -30px rgba(14, 14, 16, 0.35), 0 0 0 1px rgba(14, 14, 16, 0.08); }
-  .vitrine .browser { display: none; }
-  .vitrine .handy { width: 270px; margin: 0 auto; }
-  .vitrine iframe { transition: opacity 0.35s; }
-  .vitrine.wechselt iframe { opacity: 0; }
-  /* Leerer Stil (noch kein Beispiel): Hinweis statt Website */
-  .vitrine-leer { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; padding: 16px; text-align: center; background: var(--elfenbein); color: var(--leise-hell); font-family: var(--serif); font-size: 1.6rem; line-height: 1.2; }
-  .handy .vitrine-leer { font-size: 1.2rem; }
-  .vitrine.leer .vitrine-leer { display: flex; }
-  .vitrine.leer iframe { visibility: hidden; }
-  #vitrine-link[hidden] { display: none; }
-  .vitrine-info { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 24px; margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--linie-hell); }
-  .vitrine-info h3 { font-size: 1.9rem; }
-  .vitrine-info p { color: var(--leise-hell); font-size: 0.97rem; }
-  .vitrine-info .link-pfeil { color: var(--tinte); }
-  .individuell { margin-top: 26px; font-size: 0.92rem; color: var(--leise-hell); }
+  /* ---------- Großer Satz ---------- */
+  .aussage { padding: 120px 0 40px; }
+  .aussage p { font-family: var(--serif); font-weight: 300; font-size: clamp(2.5rem, 6.2vw, 5.6rem); line-height: 1.1; letter-spacing: -0.01em; max-width: 15em; text-wrap: balance; }
+
+  /* ---------- 2. Beispiele: große Namen, links und rechts Ausschnitte der Website ---------- */
+  .namen { background: var(--schwarz); color: var(--elfenbein); padding: 0; scroll-margin-top: 0; }
+  .namen-fenster { position: relative; min-height: 100vh; min-height: 100svh; padding: calc(var(--kopfhoehe) + 28px) 0 56px; display: flex; flex-direction: column; justify-content: center; gap: clamp(18px, 3vh, 34px); }
+  .namen-kopf { text-align: center; }
+  .namen-kopf .kicker { color: var(--gold); margin-bottom: 8px; }
+  .namen-kopf .kicker::after { content: ""; width: 28px; height: 1px; background: currentColor; }
+  .namen-kopf h2 { font-size: clamp(1.6rem, 2.5vw, 2.3rem); }
+  .namen-kopf h2 em { color: var(--gold); }
+  .namen-liste { list-style: none; text-align: center; position: relative; z-index: 2; }
+  .namen-liste a { position: relative; display: inline-block; padding-bottom: max(0.4em, 21px); font-family: "Instrument Serif", var(--serif); font-style: italic; font-weight: 400; font-size: clamp(38px, (100svh - 400px) / 6.25, 15vw); line-height: 0.95; letter-spacing: 0; white-space: nowrap; text-decoration: none; transition: opacity 0.35s, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .gewaehlt .namen-liste a { opacity: 0.3; }
+  .gewaehlt .namen-liste a.aktiv { opacity: 1; transform: scale(1.3); z-index: 1; }
+  .namen-liste li:has(~ li .aktiv) a { transform: translateY(-0.12em); }   /* Nachbarn machen dem gewählten Namen Platz */
+  .namen-liste li:has(.aktiv) ~ li a { transform: translateY(0.16em); }
+  .namen-liste b { font-weight: inherit; display: inline-block; perspective: 600px; }
+  .namen-liste b i { display: inline-block; white-space: pre; transform-origin: 50% 100%; transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.4s; transition-delay: calc(var(--n) * 22ms); }
+  .namen.wartet .namen-liste b i { transform: rotateX(-88deg); opacity: 0; }
+  .besuchen { position: absolute; right: 0; bottom: 3px; font-family: var(--sans); font-style: normal; font-size: 0.75rem; font-weight: 500; line-height: 1.3; letter-spacing: 0.01em; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; color: var(--gold); opacity: 0; transition: opacity 0.25s; }
+  .aktiv .besuchen { opacity: 1; }
+  .blicke { display: grid; grid-template-columns: 0.46fr 1fr; align-items: center; gap: 14px; width: min(100% - 44px, 560px, 54svh); margin: 0 auto; pointer-events: none; opacity: 0; transition: opacity 0.35s; }
+  .gewaehlt .blicke { opacity: 1; }
+  .blick { position: relative; overflow: hidden; border-radius: 6px; }
+  .blick img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; visibility: hidden; }
+  .blick img.vorher { visibility: visible; }
+  .blick img.an { visibility: visible; z-index: 1; animation: wischen 0.7s cubic-bezier(0.6, 0, 0.2, 1) both; }
+  .blick-1 { aspect-ratio: 390 / 620; }
+  .blick-2 { aspect-ratio: 1.6; }
+  .blick-3 { display: none; }
+  @keyframes wischen { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  .individuell { background: var(--schwarz); color: var(--leise-dunkel); text-align: center; padding: 10px 22px 90px; font-size: 0.97rem; border-bottom: 1px solid var(--linie-dunkel); }
 
   /* ---------- 3. Preis ---------- */
   .preis-raster { display: grid; gap: 56px; }
@@ -241,12 +247,20 @@
   .platzhalter { border: 1px dashed currentColor; border-radius: 6px; padding: 0 6px; font-size: 0.92em; }
 
   /* ---------- Footer ---------- */
-  footer { background: var(--schwarz); color: var(--leise-dunkel); border-top: 1px solid var(--linie-dunkel); padding: 40px 0; font-size: 0.85rem; }
+  footer { background: var(--schwarz); color: var(--leise-dunkel); border-top: 1px solid var(--linie-dunkel); padding: 40px 0 0; font-size: 0.85rem; overflow: hidden; }
   .footer-inhalt { display: flex; flex-direction: column; gap: 16px; }
-  footer .logo { opacity: 1 !important; font-size: 1.35rem; }
   footer nav { display: flex; gap: 24px; }
   footer a { text-decoration: none; }
   footer a:hover { color: var(--elfenbein); }
+  /* Riesiges JELK: Fotos aus den Beispielen laufen durch die Buchstaben */
+  .riese { position: relative; font-family: var(--serif); font-weight: 400; font-size: min(46vw, 620px); line-height: 1; height: 1.1em; text-align: center; user-select: none; margin-top: 10px; }
+  .riese span { position: absolute; inset: 0; color: transparent; background-position: center; background-size: cover; -webkit-background-clip: text; background-clip: text; opacity: 0; animation: durchlauf 20s infinite; }
+  .riese span:nth-child(1) { background-image: url(beispiele/traditionell/bilder/galerie-tresen.jpg); }
+  .riese span:nth-child(2) { background-image: url(beispiele/elegant/bilder/galerie-weinbar.jpg); animation-delay: 5s; }
+  .riese span:nth-child(3) { background-image: url(beispiele/gemuetlich/3.webp); animation-delay: 10s; }
+  .riese span:nth-child(4) { background-image: url(beispiele/elegant/bilder/galerie-speisesaal.jpg); animation-delay: 15s; }
+  .riese:not(.bereit) span { background-image: none; animation: none; }   /* Fotos laden erst in der Nähe des Footers */
+  @keyframes durchlauf { 0% { opacity: 0; } 6%, 25% { opacity: 1; } 32%, 100% { opacity: 0; } }
 
   /* ---------- Impressum & Datenschutz ---------- */
   .unterseite { display: none; position: fixed; inset: 0; z-index: 100; overflow-y: auto; background: var(--weiss); padding: 40px 0 80px; }
@@ -266,7 +280,10 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .einblenden { opacity: 1; transform: none; transition: none; }
-    .schwebe { animation: none; }
+    .laptop-deckel, .blick img.an { animation: none; }
+    .namen-liste a, .besuchen { transition: none; }
+    .riese span { animation: none; }
+    .riese span:first-child { opacity: 1; }
     .btn:hover { transform: none; }
   }
 
@@ -276,14 +293,9 @@
     .container { padding: 0 36px; }
     h2 { font-size: 3.6rem; }
     .preis-zahl { font-size: 7.5rem; }
-    .jelk { font-size: 13rem; }
-    .buehne { height: 520px; }
-    .hero-text { margin-top: -10px; }
-    .vitrine-info { margin-top: 76px; }
-    .m2 { top: 90px; }
-    .vitrine { padding-right: 90px; }
-    .vitrine .browser { display: block; }
-    .vitrine .handy { position: absolute; right: 0; bottom: -40px; width: 190px; margin: 0; }
+    .aussage { padding: 190px 0 110px; }
+    .laptop { width: min(100%, 640px); }
+    .namen-liste a { font-size: clamp(48px, (100svh - 540px) / 6.4, 15vw); }
     .schritte { grid-template-columns: repeat(3, 1fr); border-top: 0; gap: 40px; }
     .schritt { grid-template-columns: 1fr; border-bottom: 0; border-top: 1px solid var(--linie-hell); padding-top: 30px; gap: 22px; }
     .footer-inhalt { flex-direction: row; justify-content: space-between; align-items: center; }
@@ -293,24 +305,20 @@
   @media (min-width: 1000px) {
     :root { --kopfhoehe: 76px; }
     .nav-links { display: flex; }
+    .hero-raster { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: clamp(30px, 4vw, 70px); row-gap: 30px; }
+    .jelk { font-size: min(15.5vw, 34svh, 250px); }
+    .marke { align-self: end; }
+    .hero-text { align-self: start; }
+    .laptop { grid-column: 2; grid-row: 1 / 3; align-self: center; width: calc(100% + clamp(0px, (100vw - 1240px) / 2, 110px)); }
+    .namen-fenster { padding: calc(var(--kopfhoehe) + 16px) 0 30px; }
+    .namen-liste a { font-size: clamp(48px, (100svh - 235px) / 6.3, 8.4vw); padding-bottom: max(0.3em, 21px); }
+    .besuchen { font-size: 0.85rem; }
+    .blicke { position: absolute; inset: 0; width: auto; height: auto; display: block; }
+    .blick { position: absolute; }
+    .blick-1 { left: 5vw; top: 50%; width: min(15vw, 30svh); aspect-ratio: 390 / 700; transform: translateY(-42%); }
+    .blick-2 { right: 4vw; top: 21%; width: min(20vw, 48svh); aspect-ratio: 1.6; }
+    .blick-3 { display: block; right: 7vw; bottom: 11%; width: min(16vw, 38svh); aspect-ratio: 1.5; }
     h2 { font-size: 4.2rem; }
-    .hero { min-height: 100vh; min-height: 100svh; padding: 0; display: flex; align-items: center; }
-    .hero > .container { display: flex; justify-content: flex-end; }
-    .hero-text { width: 46%; padding: 120px 0 80px; margin-top: 0; }
-    .jelk { font-size: clamp(12rem, 17vw, 17rem); }
-    .digital { font-size: 0.85rem; }
-    .hero-satz { font-size: 1.12rem; }
-    .buehne { position: absolute; left: -3%; top: 0; bottom: 0; width: 64%; height: auto; margin: 0; }
-    .buehne { -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 97%); mask-image: linear-gradient(90deg, #000 40%, transparent 97%); }
-    .buehne::after { background: linear-gradient(180deg, var(--schwarz) 0%, transparent 18%, transparent 78%, var(--schwarz) 100%); }
-    .m1 { width: 62%; left: 2%; top: 13%; }
-    .m2 { width: 66%; left: 24%; top: 34%; }
-    .m3 { width: 17%; right: auto; left: 13%; top: 44%; }
-    .beispiele-kopf { grid-template-columns: 1fr auto; align-items: end; }
-    .vitrine { padding-right: 150px; }
-    .vitrine .handy { width: 250px; bottom: -60px; }
-    .vitrine-info { margin-top: 96px; }
-    .vitrine .bildschirm iframe { pointer-events: auto; }
     .preis-raster { grid-template-columns: 1fr 1.1fr; gap: 100px; align-items: start; }
     .faq-raster { grid-template-columns: 0.8fr 1.2fr; gap: 100px; }
     .kontakt-raster { grid-template-columns: 1fr 1fr; gap: 100px; align-items: start; }
@@ -334,75 +342,95 @@
 
 <main id="start">
 
-  <!-- ========== 1. HERO (dunkel) ========== -->
+  <!-- ========== 1. HERO (Schriftzug + Laptop) ========== -->
   <section class="hero" aria-label="Start">
-    <!-- Schwebende Beispiel-Websites im Hintergrund (nur Deko, als Screenshots aus beispiele/ – bei Änderungen neu aufnehmen) -->
-    <div class="buehne" aria-hidden="true">
-      <div class="schwebe m1"><div class="browser">
-        <div class="browser-leiste"><i></i><i></i><i></i><span>dein-restaurant.de</span></div>
-        <div class="bildschirm"><img src="bilder/vorschau-elegant-galerie.jpg" alt="" width="960" height="600" decoding="async"></div>
-      </div></div>
-      <div class="schwebe m2"><div class="browser">
-        <div class="browser-leiste"><i></i><i></i><i></i><span>dein-restaurant.de</span></div>
-        <div class="bildschirm"><img src="bilder/vorschau-elegant-start.jpg" alt="" width="960" height="600" decoding="async"></div>
-      </div></div>
-      <div class="schwebe m3"><div class="handy">
-        <div class="bildschirm"><img src="bilder/vorschau-elegant-handy.jpg" alt="" width="450" height="974" decoding="async"></div>
-      </div></div>
-    </div>
-
-    <div class="container">
+    <div class="container hero-raster">
+      <p class="marke"><span class="jelk">JELK</span> <span class="digital">Digital</span></p>
+      <div class="laptop" id="laptop">
+        <div class="laptop-3d">
+          <div class="laptop-boden">
+            <div class="laptop-licht"></div>
+            <i style="--n:10"></i><i style="--n:9"></i><i style="--n:8"></i><i style="--n:7"></i><i style="--n:6"></i><i style="--n:5"></i><i style="--n:4"></i><i style="--n:3"></i><i style="--n:2"></i><i style="--n:1"></i>
+            <div class="laptop-tasten">
+              <svg viewBox="0 0 304 201" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="taste" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2b2f"/><stop offset="0.2" stop-color="#1a1a1d"/><stop offset="1" stop-color="#111113"/></linearGradient>
+                  <linearGradient id="feld" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a6a6ab"/><stop offset="1" stop-color="#c6c6ca"/></linearGradient>
+                  <pattern id="loecher" width="2.2" height="2.2" patternUnits="userSpaceOnUse"><circle cx="1.1" cy="1.1" r="0.55" fill="#3c3c40"/></pattern>
+                </defs>
+                <rect x="9" y="16" width="11" height="80" fill="url(#loecher)"/><rect x="284" y="16" width="11" height="80" fill="url(#loecher)"/>
+                <rect x="24.5" y="13.5" width="255" height="85.5" rx="3.4" fill="#55555a" stroke="#d6d6da" stroke-opacity="0.45" stroke-width="0.6"/>
+                <g fill="url(#taste)" stroke="#050506" stroke-width="0.3"><rect x="26.8" y="15.8" width="24.5" height="7.4" rx="1.9"/><rect x="52.9" y="15.8" width="15.8" height="7.4" rx="1.9"/><rect x="70.2" y="15.8" width="15.8" height="7.4" rx="1.9"/><rect x="87.6" y="15.8" width="15.8" height="7.4" rx="1.9"/><rect x="105.0" y="15.8" width="15.8" height="7.4" rx="1.9"/><rect x="122.4" y="15.8" width="15.8" height="7.4" rx="1.9"/><rect x="139.8" y="15.8" width="15.8" height="7.4" rx="1.9"/><rect x="157.1" y="15.8" width="15.8" height="7.4" rx="1.9"/><rect x="174.5" y="15.8" width="15.8" height="7.4" rx="1.9"/><rect x="191.9" y="15.8" width="15.8" height="7.4" rx="1.9"/><rect x="209.3" y="15.8" width="15.8" height="7.4" rx="1.9"/><rect x="226.7" y="15.8" width="15.8" height="7.4" rx="1.9"/><rect x="244.0" y="15.8" width="15.8" height="7.4" rx="1.9"/><rect x="261.4" y="15.8" width="15.8" height="7.4" rx="1.9"/><rect x="26.8" y="24.8" width="15.8" height="12.9" rx="1.9"/><rect x="44.2" y="24.8" width="15.8" height="12.9" rx="1.9"/><rect x="61.6" y="24.8" width="15.8" height="12.9" rx="1.9"/><rect x="78.9" y="24.8" width="15.8" height="12.9" rx="1.9"/><rect x="96.3" y="24.8" width="15.8" height="12.9" rx="1.9"/><rect x="113.7" y="24.8" width="15.8" height="12.9" rx="1.9"/><rect x="131.1" y="24.8" width="15.8" height="12.9" rx="1.9"/><rect x="148.5" y="24.8" width="15.8" height="12.9" rx="1.9"/><rect x="165.8" y="24.8" width="15.8" height="12.9" rx="1.9"/><rect x="183.2" y="24.8" width="15.8" height="12.9" rx="1.9"/><rect x="200.6" y="24.8" width="15.8" height="12.9" rx="1.9"/><rect x="218.0" y="24.8" width="15.8" height="12.9" rx="1.9"/><rect x="235.4" y="24.8" width="15.8" height="12.9" rx="1.9"/><rect x="252.7" y="24.8" width="24.5" height="12.9" rx="1.9"/><rect x="26.8" y="39.3" width="24.5" height="12.9" rx="1.9"/><rect x="52.9" y="39.3" width="15.8" height="12.9" rx="1.9"/><rect x="70.2" y="39.3" width="15.8" height="12.9" rx="1.9"/><rect x="87.6" y="39.3" width="15.8" height="12.9" rx="1.9"/><rect x="105.0" y="39.3" width="15.8" height="12.9" rx="1.9"/><rect x="122.4" y="39.3" width="15.8" height="12.9" rx="1.9"/><rect x="139.8" y="39.3" width="15.8" height="12.9" rx="1.9"/><rect x="157.1" y="39.3" width="15.8" height="12.9" rx="1.9"/><rect x="174.5" y="39.3" width="15.8" height="12.9" rx="1.9"/><rect x="191.9" y="39.3" width="15.8" height="12.9" rx="1.9"/><rect x="209.3" y="39.3" width="15.8" height="12.9" rx="1.9"/><rect x="226.7" y="39.3" width="15.8" height="12.9" rx="1.9"/><rect x="244.0" y="39.3" width="15.8" height="12.9" rx="1.9"/><rect x="261.4" y="39.3" width="15.8" height="12.9" rx="1.9"/><rect x="26.8" y="53.8" width="28.8" height="12.9" rx="1.9"/><rect x="57.2" y="53.8" width="15.8" height="12.9" rx="1.9"/><rect x="74.6" y="53.8" width="15.8" height="12.9" rx="1.9"/><rect x="92.0" y="53.8" width="15.8" height="12.9" rx="1.9"/><rect x="109.4" y="53.8" width="15.8" height="12.9" rx="1.9"/><rect x="126.7" y="53.8" width="15.8" height="12.9" rx="1.9"/><rect x="144.1" y="53.8" width="15.8" height="12.9" rx="1.9"/><rect x="161.5" y="53.8" width="15.8" height="12.9" rx="1.9"/><rect x="178.9" y="53.8" width="15.8" height="12.9" rx="1.9"/><rect x="196.2" y="53.8" width="15.8" height="12.9" rx="1.9"/><rect x="213.6" y="53.8" width="15.8" height="12.9" rx="1.9"/><rect x="231.0" y="53.8" width="15.8" height="12.9" rx="1.9"/><rect x="248.4" y="53.8" width="28.8" height="12.9" rx="1.9"/><rect x="26.8" y="68.3" width="20.1" height="12.9" rx="1.9"/><rect x="48.5" y="68.3" width="15.8" height="12.9" rx="1.9"/><rect x="65.9" y="68.3" width="15.8" height="12.9" rx="1.9"/><rect x="83.3" y="68.3" width="15.8" height="12.9" rx="1.9"/><rect x="100.7" y="68.3" width="15.8" height="12.9" rx="1.9"/><rect x="118.0" y="68.3" width="15.8" height="12.9" rx="1.9"/><rect x="135.4" y="68.3" width="15.8" height="12.9" rx="1.9"/><rect x="152.8" y="68.3" width="15.8" height="12.9" rx="1.9"/><rect x="170.2" y="68.3" width="15.8" height="12.9" rx="1.9"/><rect x="187.6" y="68.3" width="15.8" height="12.9" rx="1.9"/><rect x="204.9" y="68.3" width="15.8" height="12.9" rx="1.9"/><rect x="222.3" y="68.3" width="15.8" height="12.9" rx="1.9"/><rect x="239.7" y="68.3" width="37.5" height="12.9" rx="1.9"/><rect x="26.8" y="82.8" width="15.8" height="12.9" rx="1.9"/><rect x="44.2" y="82.8" width="15.8" height="12.9" rx="1.9"/><rect x="61.6" y="82.8" width="15.8" height="12.9" rx="1.9"/><rect x="78.9" y="82.8" width="20.1" height="12.9" rx="1.9"/><rect x="100.7" y="82.8" width="85.3" height="12.9" rx="1.9"/><rect x="187.6" y="82.8" width="20.1" height="12.9" rx="1.9"/><rect x="209.3" y="82.8" width="15.8" height="12.9" rx="1.9"/><rect x="226.7" y="90.0" width="15.8" height="5.7" rx="1.9"/><rect x="244.0" y="82.8" width="15.8" height="5.7" rx="1.9"/><rect x="244.0" y="90.0" width="15.8" height="5.7" rx="1.9"/><rect x="261.4" y="90.0" width="15.8" height="5.7" rx="1.9"/></g>
+                <g fill="#c4c4c8" font-family="Manrope, sans-serif" font-size="4.8" text-anchor="middle"><text x="39.0" y="20.6" font-size="3">esc</text><text x="60.8" y="20.6" font-size="3">F1</text><text x="78.1" y="20.6" font-size="3">F2</text><text x="95.5" y="20.6" font-size="3">F3</text><text x="112.9" y="20.6" font-size="3">F4</text><text x="130.3" y="20.6" font-size="3">F5</text><text x="147.7" y="20.6" font-size="3">F6</text><text x="165.0" y="20.6" font-size="3">F7</text><text x="182.4" y="20.6" font-size="3">F8</text><text x="199.8" y="20.6" font-size="3">F9</text><text x="217.2" y="20.6" font-size="3">F10</text><text x="234.6" y="20.6" font-size="3">F11</text><text x="251.9" y="20.6" font-size="3">F12</text><text x="34.7" y="33.0">^</text><text x="52.1" y="33.0">1</text><text x="69.4" y="33.0">2</text><text x="86.8" y="33.0">3</text><text x="104.2" y="33.0">4</text><text x="121.6" y="33.0">5</text><text x="139.0" y="33.0">6</text><text x="156.3" y="33.0">7</text><text x="173.7" y="33.0">8</text><text x="191.1" y="33.0">9</text><text x="208.5" y="33.0">0</text><text x="225.9" y="33.0">ß</text><text x="243.2" y="33.0">´</text><text x="265.0" y="33.0">⌫</text><text x="39.0" y="47.5">⇥</text><text x="60.8" y="47.5">Q</text><text x="78.1" y="47.5">W</text><text x="95.5" y="47.5">E</text><text x="112.9" y="47.5">R</text><text x="130.3" y="47.5">T</text><text x="147.7" y="47.5">Z</text><text x="165.0" y="47.5">U</text><text x="182.4" y="47.5">I</text><text x="199.8" y="47.5">O</text><text x="217.2" y="47.5">P</text><text x="234.6" y="47.5">Ü</text><text x="251.9" y="47.5">+</text><text x="269.3" y="47.5">↵</text><text x="41.2" y="62.0">⇪</text><text x="65.1" y="62.0">A</text><text x="82.5" y="62.0">S</text><text x="99.9" y="62.0">D</text><text x="117.2" y="62.0">F</text><text x="134.6" y="62.0">G</text><text x="152.0" y="62.0">H</text><text x="169.4" y="62.0">J</text><text x="186.8" y="62.0">K</text><text x="204.1" y="62.0">L</text><text x="221.5" y="62.0">Ö</text><text x="238.9" y="62.0">Ä</text><text x="262.8" y="62.0">#</text><text x="36.9" y="76.5">⇧</text><text x="56.4" y="76.5" font-size="3">&lt;</text><text x="73.8" y="76.5">Y</text><text x="91.2" y="76.5">X</text><text x="108.6" y="76.5">C</text><text x="125.9" y="76.5">V</text><text x="143.3" y="76.5">B</text><text x="160.7" y="76.5">N</text><text x="178.1" y="76.5">M</text><text x="195.4" y="76.5">,</text><text x="212.8" y="76.5">.</text><text x="230.2" y="76.5">-</text><text x="258.4" y="76.5">⇧</text><text x="34.7" y="91.0" font-size="3">fn</text><text x="52.1" y="91.0">⌃</text><text x="69.4" y="91.0">⌥</text><text x="89.0" y="91.0">⌘</text><text x="197.6" y="91.0">⌘</text><text x="217.2" y="91.0">⌥</text><text x="234.6" y="94.0" font-size="3">◂</text><text x="251.9" y="86.7" font-size="3">▴</text><text x="251.9" y="94.0" font-size="3">▾</text><text x="269.3" y="94.0" font-size="3">▸</text></g>
+                <rect x="92" y="113" width="120" height="74" rx="4.5" fill="url(#feld)" stroke="#75757a" stroke-width="0.7"/>
+                <path d="M130 201q2-3.2 6-3.2h32q4 0 6 3.2z" fill="#6c6c71"/>
+              </svg>
+            </div>
+          </div>
+          <div class="laptop-deckel">
+            <i style="--n:5"></i><i style="--n:4"></i><i style="--n:3"></i><i style="--n:2"></i><i style="--n:1"></i>
+            <div class="laptop-schirm"><img src="bilder/beispiel-elegant.jpg" alt="Laptop mit der Beispiel-Website des Restaurants Noctelle" width="1400" height="875" fetchpriority="high"></div>
+          </div>
+          <div class="laptop-scharnier"></div>
+        </div>
+      </div>
       <div class="hero-text">
-        <p class="marke"><span class="jelk">JELK</span> <span class="digital">Digital</span></p>
         <h1 class="hero-satz">Hochwertige Websites für Cafés und Restaurants.</h1>
         <p class="hero-angebot"><b>49 € im Monat</b>, alles inklusive. Kostenlose Vorschau in 48&nbsp;Stunden.</p>
         <div class="hero-knoepfe">
-          <a href="#beispiele" class="link-pfeil">Beispiele ansehen ↓</a>
           <a href="https://tally.so/r/RW4P9l" class="btn" target="_blank" rel="noopener">Kostenlose Vorschau</a>
+          <a href="#beispiele" class="link-pfeil">Beispiele ansehen ↓</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ========== 2. BEISPIELE (hell) ========== -->
-  <section id="beispiele">
-    <div class="container">
-      <div class="beispiele-kopf einblenden">
-        <div>
-          <span class="kicker">Beispiele</span>
-          <h2>So könnte <em>deine</em> Website aussehen.</h2>
-        </div>
-        <div class="tabs" role="tablist" aria-label="Beispiel auswählen">
-          <button role="tab" id="tab-elegant" aria-controls="vitrine" aria-selected="true" data-beispiel="elegant">Elegant</button>
-          <button role="tab" id="tab-gemuetlich" aria-controls="vitrine" aria-selected="false" tabindex="-1" data-beispiel="gemuetlich">Gemütlich</button>
-          <button role="tab" id="tab-traditionell" aria-controls="vitrine" aria-selected="false" tabindex="-1" data-beispiel="traditionell">Traditionell</button>
-          <button role="tab" id="tab-frech" aria-controls="vitrine" aria-selected="false" tabindex="-1" data-beispiel="frech">Frech</button>
-          <button role="tab" id="tab-klar" aria-controls="vitrine" aria-selected="false" tabindex="-1" data-beispiel="klar">Klar</button>
-        </div>
-      </div>
+  <!-- ========== GROSSER SATZ ========== -->
+  <section class="aussage" aria-label="Warum eine Website">
+    <div class="container"><p id="aussage">Deine Gäste sehen deine Website, bevor sie deinen Laden sehen.</p></div>
+  </section>
 
-      <!-- Die Live-Beispiele laden erst, wenn man in die Nähe scrollt (siehe Script: data-src) -->
-      <!-- Fünf Stilrichtungen. Ein Beispiel ohne Datei (datei: "" im Script) zeigt den Hinweis "folgt in Kürze". -->
-      <div class="vitrine einblenden" id="vitrine" role="tabpanel" aria-labelledby="tab-elegant">
-        <div class="browser">
-          <div class="browser-leiste"><i></i><i></i><i></i><span id="vitrine-url">dein-restaurant.de</span></div>
-          <div class="bildschirm" data-breite="1280"><iframe id="vitrine-gross" data-src="beispiele/elegant/index.html" title="Beispiel-Website am Computer"></iframe><p class="vitrine-leer" aria-hidden="true">Beispiel folgt in Kürze</p></div>
+  <!-- ========== 2. BEISPIELE (dunkel) – beim Drüberfahren mit der Maus erscheinen die Ausschnitte ========== -->
+  <!-- Aufnahmen: bilder/beispiel-*.jpg – nach Änderungen an einem Beispiel neu aufnehmen. Reihenfolge der Bilder = Reihenfolge der Namen -->
+  <section id="beispiele" class="namen">
+    <div class="namen-fenster">
+      <div class="container namen-kopf">
+        <span class="kicker">Beispiele</span>
+        <h2>So könnte <em>deine</em> Website aussehen.</h2>
+      </div>
+      <div class="blicke" aria-hidden="true">
+        <div class="blick blick-1">
+          <img src="bilder/beispiel-gemuetlich-handy.jpg" alt="" width="390" height="810" loading="lazy" decoding="async">
+          <img src="bilder/beispiel-traditionell-handy.jpg" alt="" width="390" height="810" loading="lazy" decoding="async">
+          <img src="bilder/beispiel-elegant-handy.jpg" alt="" width="390" height="810" loading="lazy" decoding="async">
+          <img src="bilder/beispiel-frech-handy.jpg" alt="" width="390" height="810" loading="lazy" decoding="async">
+          <img src="bilder/beispiel-klar-handy.jpg" alt="" width="390" height="810" loading="lazy" decoding="async">
         </div>
-        <div class="handy">
-          <div class="bildschirm" data-breite="390"><iframe id="vitrine-handy" data-src="beispiele/elegant/index.html" tabindex="-1" title="Beispiel-Website am Handy"></iframe><p class="vitrine-leer" aria-hidden="true">Folgt in Kürze</p></div>
+        <div class="blick blick-2">
+          <img src="bilder/beispiel-gemuetlich.jpg" alt="" width="1400" height="875" loading="lazy" decoding="async">
+          <img src="bilder/beispiel-traditionell.jpg" alt="" width="1400" height="875" loading="lazy" decoding="async">
+          <img src="bilder/beispiel-elegant.jpg" alt="" width="1400" height="875" loading="lazy" decoding="async">
+          <img src="bilder/beispiel-frech.jpg" alt="" width="1400" height="875" loading="lazy" decoding="async">
+          <img src="bilder/beispiel-klar.jpg" alt="" width="1400" height="875" loading="lazy" decoding="async">
+        </div>
+        <div class="blick blick-3">
+          <img src="bilder/beispiel-gemuetlich-ausschnitt.jpg" alt="" width="900" height="600" loading="lazy" decoding="async">
+          <img src="bilder/beispiel-traditionell-ausschnitt.jpg" alt="" width="900" height="600" loading="lazy" decoding="async">
+          <img src="bilder/beispiel-elegant-ausschnitt.jpg" alt="" width="900" height="600" loading="lazy" decoding="async">
+          <img src="bilder/beispiel-frech-ausschnitt.jpg" alt="" width="900" height="600" loading="lazy" decoding="async">
+          <img src="bilder/beispiel-klar-ausschnitt.jpg" alt="" width="900" height="600" loading="lazy" decoding="async">
         </div>
       </div>
-
-      <div class="vitrine-info einblenden">
-        <div>
-          <h3 id="vitrine-titel">Noctelle</h3>
-          <p id="vitrine-text">Dunkel und edel – für gehobene Restaurants und Weinbars.</p>
-        </div>
-        <a class="link-pfeil" id="vitrine-link" href="beispiele/elegant/index.html" target="_blank" rel="noopener">Live ansehen ↗</a>
-      </div>
-      <p class="individuell einblenden">Jede Website wird individuell für deinen Laden gestaltet – mit deinen Fotos, deiner Karte und deinem Stil.</p>
+      <ul class="namen-liste" id="namen">
+        <li><a href="beispiele/gemuetlich/index.html" target="_blank" rel="noopener" aria-label="Gemütlich: Seite besuchen"><b>Gemütlich</b><span class="besuchen">Seite besuchen</span></a></li>
+        <li><a href="beispiele/traditionell/index.html" target="_blank" rel="noopener" aria-label="Traditionell: Seite besuchen"><b>Traditionell</b><span class="besuchen">Seite besuchen</span></a></li>
+        <li><a href="beispiele/elegant/index.html" target="_blank" rel="noopener" aria-label="Elegant: Seite besuchen"><b>Elegant</b><span class="besuchen">Seite besuchen</span></a></li>
+        <li><a href="beispiele/frech/index.html" target="_blank" rel="noopener" aria-label="Frech: Seite besuchen"><b>Frech</b><span class="besuchen">Seite besuchen</span></a></li>
+        <li><a href="beispiele/klar/index.html" target="_blank" rel="noopener" aria-label="Klar: Seite besuchen"><b>Klar</b><span class="besuchen">Seite besuchen</span></a></li>
+      </ul>
     </div>
   </section>
+  <p class="individuell">Jede Website wird individuell für deinen Laden gestaltet – mit deinen Fotos, deiner Karte und deinem Stil.</p>
 
   <!-- ========== 3. PREIS (dunkel) ========== -->
   <section id="preis" class="dunkel">
@@ -530,13 +558,13 @@
 
 <footer>
   <div class="container footer-inhalt">
-    <a href="#start" class="logo">JELK<span>.</span></a>
     <span>© <span id="jahr">2026</span> JELK Digital · Freiburg</span>
     <nav aria-label="Rechtliches">
       <a href="#impressum">Impressum</a>
       <a href="#datenschutz">Datenschutz</a>
     </nav>
   </div>
+  <div class="riese" id="riese" aria-hidden="true"><span>JELK</span><span>JELK</span><span>JELK</span><span>JELK</span></div>
 </footer>
 
 <!-- Impressum -->
@@ -587,82 +615,123 @@
   window.addEventListener("scroll", pruefeKopf, { passive: true });
   pruefeKopf();
 
-  // Beispiel-Websites passend in die Geräte-Rahmen skalieren
-  const skaliere = (bs) => bs.style.setProperty("--s", bs.clientWidth / Number(bs.dataset.breite));
-  const bildschirme = document.querySelectorAll(".bildschirm[data-breite]");
-  if ("ResizeObserver" in window) {
-    const ro = new ResizeObserver((eintraege) => eintraege.forEach((e) => skaliere(e.target)));
-    bildschirme.forEach((bs) => ro.observe(bs));
-  } else {
-    bildschirme.forEach(skaliere);
+  const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const klemme = (x) => Math.min(1, Math.max(0, x));
+
+  // Laptop neigt sich leicht mit der Maus (nur mit Maus, nicht bei reduzierter Bewegung)
+  const laptop = document.getElementById("laptop");
+  // Beim Runterscrollen klappt er zu, beim Hochscrollen wieder auf (--zu: 0 = offen, 1 = zu)
+  const klappeLaptop = () => {
+    if (ruhig.matches) return;
+    const r = laptop.getBoundingClientRect();
+    const p = klemme((window.scrollY - 20) / (r.top + window.scrollY + r.height * 0.3 - 20));
+    laptop.style.setProperty("--zu", (p * p * (3 - 2 * p)).toFixed(4));
+  };
+  if (window.matchMedia("(hover: hover)").matches && !ruhig.matches) {
+    document.querySelector(".hero").addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      laptop.style.setProperty("--mx", (e.clientX / innerWidth * 2 - 1).toFixed(3));
+      laptop.style.setProperty("--my", (1 - e.clientY / innerHeight * 2).toFixed(3));
+    }, { passive: true });
   }
 
-  // Beispiele umschalten
-  // datei: "" = noch kein Beispiel → Geräte zeigen "folgt in Kürze", der Live-Link ist ausgeblendet
-  const BEISPIELE = {
-    elegant:      { datei: "beispiele/elegant/index.html", url: "dein-restaurant.de", titel: "Noctelle",     text: "Dunkel und edel – für gehobene Restaurants und Weinbars." },
-    gemuetlich:   { datei: "beispiele/gemuetlich/index.html", url: "dein-cafe.de", titel: "Café Éloise", text: "Französische Pâtisserie, Frühstück und Tischreservierung per E-Mail." },
-    traditionell: { datei: "beispiele/traditionell/index.html", url: "dein-gasthaus.de", titel: "Gasthaus Ellernbrook", text: "Bodenständig und klar – für Gasthäuser, Landgasthöfe und Restaurants mit regionaler Küche." },
-    frech:        { datei: "beispiele/frech/index.html", url: "dein-imbiss.de", titel: "Smash Rakete", text: "Laut, knallig und schnell – für Imbisse, Burgerläden und Streetfood mit Bestellung per Telefon." },
-    klar:         { datei: "beispiele/klar/index.html", url: "dein-elektriker.de", titel: "Elektro Hollerbeck", text: "Sachlich, übersichtlich und verbindlich – für Handwerksbetriebe mit Anfrageformular und Anruf." }
-  };
-  const vitrine = document.getElementById("vitrine");
-  const vitrineFrames = [document.getElementById("vitrine-gross"), document.getElementById("vitrine-handy")];
-  let vitrineAktiv = false;
-
-  // Live-Beispiel nur in die Geräte laden, die gerade sichtbar sind (am Handy ist der Computer-Rahmen ausgeblendet)
-  const ladeVitrine = () => {
-    const leer = !vitrineFrames[0].dataset.src;
-    vitrine.classList.toggle("leer", leer);
-    if (!vitrineAktiv) return;
-    vitrineFrames.forEach((f) => {
-      if (leer) { if (f.hasAttribute("src")) f.removeAttribute("src"); return; }
-      if (f.offsetParent !== null && f.getAttribute("src") !== f.dataset.src) f.src = f.dataset.src;
-    });
-  };
-  if ("IntersectionObserver" in window) {
-    const vorLaden = new IntersectionObserver((eintraege) => {
-      if (eintraege.some((e) => e.isIntersecting)) { vitrineAktiv = true; ladeVitrine(); vorLaden.disconnect(); }
-    }, { rootMargin: "400px 0px" });
-    vorLaden.observe(vitrine);
-  } else {
-    vitrineAktiv = true;
-    ladeVitrine();
+  // Großer Satz: Wörter werden beim Scrollen nacheinander dunkel
+  const aussage = document.getElementById("aussage");
+  let woerter = [];
+  if (aussage && !ruhig.matches) {
+    aussage.innerHTML = aussage.textContent.split(" ").map((w) => `<span>${w}</span>`).join(" ");
+    woerter = [...aussage.children];
   }
-  window.matchMedia("(min-width: 700px)").addEventListener("change", ladeVitrine);
+  const faerbeSatz = () => {
+    if (!woerter.length) return;
+    const p = klemme((innerHeight * 0.85 - aussage.getBoundingClientRect().top) / (innerHeight * 0.55));
+    woerter.forEach((w, i) => { w.style.opacity = 0.16 + 0.84 * klemme(p * (woerter.length + 2) - i); });
+  };
 
-  const tabs = [...document.querySelectorAll("[data-beispiel]")];
-  tabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => {
-      const b = BEISPIELE[tab.dataset.beispiel];
-      tabs.forEach((t) => {
-        t.setAttribute("aria-selected", t === tab);
-        t.tabIndex = t === tab ? 0 : -1;
-      });
-      vitrine.setAttribute("aria-labelledby", tab.id);
-      vitrine.classList.add("wechselt");
-      setTimeout(() => {
-        vitrineFrames.forEach((f) => { f.dataset.src = b.datei; });
-        ladeVitrine();
-        document.getElementById("vitrine-url").textContent = b.url;
-        document.getElementById("vitrine-titel").textContent = b.titel;
-        document.getElementById("vitrine-text").textContent = b.text;
-        const link = document.getElementById("vitrine-link");
-        link.hidden = !b.datei;
-        if (b.datei) link.href = b.datei;
-        setTimeout(() => vitrine.classList.remove("wechselt"), 250);
-      }, 300);
-    });
-
-    // Tastatur: Pfeiltasten wechseln das Beispiel, Pos1/Ende springen zum ersten/letzten
-    tab.addEventListener("keydown", (e) => {
-      const ziel = { ArrowRight: tabs[(i + 1) % tabs.length], ArrowLeft: tabs[(i - 1 + tabs.length) % tabs.length], Home: tabs[0], End: tabs[tabs.length - 1] }[e.key];
-      if (!ziel) return;
-      e.preventDefault();
-      ziel.focus();
-      ziel.click();
-    });
+  // Beispiele: Wer mit der Maus auf einen Namen geht, sieht links und rechts Ausschnitte dieser Website.
+  // Am Handy: erstes Tippen wählt aus, zweites öffnet die Website.
+  const galerie = document.getElementById("beispiele");
+  const liste = document.getElementById("namen");
+  const namen = [...liste.querySelectorAll("a")];
+  const blicke = [...galerie.querySelectorAll(".blick")].map((b) => [...b.children]);
+  let aktiv = -1, bild = -1, zeiger = "mouse", mausX = -1, mausY = -1;
+  const zeige = (i) => {
+    if (i < 0 || i === aktiv) return;   // neben den Namen bleibt der zuletzt gewählte hell
+    aktiv = i;
+    galerie.classList.add("gewaehlt");
+    namen.forEach((n, k) => n.classList.toggle("aktiv", k === i));
+    blicke.forEach((bilder) => bilder.forEach((b, k) => {
+      b.classList.toggle("vorher", k === bild);
+      b.classList.toggle("an", k === i);
+    }));
+    bild = i;
+  };
+  window.addEventListener("pointerdown", (e) => { zeiger = e.pointerType; }, { passive: true });
+  // Was unter dem Mauszeiger steht, wird gezeigt – egal ob die Maus sich bewegt oder die Seite darunter scrollt
+  const pruefeMaus = () => {
+    if (mausX < 0) return;
+    const a = document.elementFromPoint(mausX, mausY)?.closest("#namen a");
+    if (a) zeige(namen.indexOf(a));
+  };
+  window.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    mausX = e.clientX; mausY = e.clientY;
+    pruefeMaus();
+  }, { passive: true });
+  document.documentElement.addEventListener("mouseleave", () => { mausX = -1; });
+  namen.forEach((n, i) => {
+    n.addEventListener("focus", () => { if (n.matches(":focus-visible")) zeige(i); });
+    n.addEventListener("click", (e) => { if (zeiger !== "mouse" && e.detail && i !== aktiv) { e.preventDefault(); zeige(i); } });
   });
+  zeige(0);   // am Anfang ist nur das erste Design hell
+  // Die Namen klappen Buchstabe für Buchstabe auf, sobald der Abschnitt ins Bild kommt
+  if (!ruhig.matches) {
+    namen.forEach((n) => {
+      const b = n.querySelector("b");
+      b.innerHTML = [...b.textContent].map((z, k) => `<i style="--n:${k}">${z}</i>`).join("");
+    });
+    galerie.classList.add("wartet");
+    new IntersectionObserver((e, b) => {
+      if (e.some((x) => x.isIntersecting)) { galerie.classList.remove("wartet"); b.disconnect(); }
+    }, { threshold: 0.12 }).observe(document.getElementById("namen"));
+  }
+
+  // Weiches Scrollen mit dem Mausrad: Die Seite gleitet nach dem Loslassen noch kurz nach
+  // NACHGLEITEN: kleiner = gleitet länger nach, größer = stoppt schneller
+  const NACHGLEITEN = 6;
+  let ziel = 0, jetzt = 0, letzte = 0, gleitet = false;
+  const gleite = (zeit) => {
+    if (!gleitet) return;
+    if (Math.abs(scrollY - jetzt) > 3) { gleitet = false; return; }   // jemand anderes scrollt (z. B. Menülink)
+    const dt = Math.min(0.05, (zeit - letzte) / 1000); letzte = zeit;
+    jetzt += (ziel - jetzt) * (1 - Math.exp(-dt * NACHGLEITEN));
+    if (Math.abs(ziel - jetzt) < 1) { jetzt = ziel; gleitet = false; }
+    window.scrollTo({ top: jetzt, behavior: "instant" });
+    if (gleitet) requestAnimationFrame(gleite);
+  };
+  window.addEventListener("wheel", (e) => {
+    if (ruhig.matches || e.defaultPrevented || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.target.closest(".unterseite")) return;
+    e.preventDefault();
+    if (!gleitet) { ziel = jetzt = scrollY; }
+    ziel += e.deltaY * (e.deltaMode === 1 ? 34 : e.deltaMode === 2 ? innerHeight : 1);
+    ziel = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, ziel));
+    if (!gleitet) { gleitet = true; letzte = performance.now(); requestAnimationFrame(gleite); }
+  }, { passive: false });
+  ["keydown", "pointerdown", "touchstart"].forEach((t) => window.addEventListener(t, () => { gleitet = false; }, { passive: true }));
+
+  let wartet = false;
+  window.addEventListener("scroll", () => {
+    if (wartet) return;
+    wartet = true;
+    requestAnimationFrame(() => { wartet = false; faerbeSatz(); pruefeMaus(); klappeLaptop(); });
+  }, { passive: true });
+  faerbeSatz();
+
+  // Fotos im Footer-Schriftzug erst laden, wenn man in die Nähe kommt
+  const riese = document.getElementById("riese");
+  new IntersectionObserver((e, b) => {
+    if (e.some((x) => x.isIntersecting)) { riese.classList.add("bereit"); b.disconnect(); }
+  }, { rootMargin: "800px 0px" }).observe(riese);
 
   // Dezentes Einblenden beim Scrollen
   const elemente = document.querySelectorAll(".einblenden");
