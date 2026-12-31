@@ -1,6 +1,7 @@
 (() => {
+  if (location.pathname.startsWith('/beispiele/')) return;
   const key = 'jelk-access-v1';
-  try { if (sessionStorage.getItem(key) === 'ok') return; } catch {}
+  try { if (localStorage.getItem(key) === 'ok') return; } catch {}
   const host = document.createElement('div');
   const root = host.attachShadow({mode:'open'});
   root.innerHTML = `<style>
@@ -32,7 +33,7 @@
       input.select();
       return;
     }
-    try { sessionStorage.setItem(key,'ok'); } catch {}
+    try { localStorage.setItem(key,'ok'); } catch {}
     dialog.close();
     host.remove();
   };
