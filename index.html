@@ -147,7 +147,33 @@
   /* 3D-Laptop: --b Breite, --h Höhe des Deckels, --t Tiefe der Tastatur, --d Dicke. Drehung in .laptop-3d.
      Gehäuse und Deckel bestehen aus dünnen Schichten übereinander, dadurch sind die Ecken wirklich rund. */
   .laptop { container-type: inline-size; aspect-ratio: 100 / 72; }
-  .laptop-3d { --b: 71cqw; --h: 45.8cqw; --t: 46.3cqw; --d: 1.5cqw; position: relative; width: var(--b); height: var(--h); margin: 4cqw 0 0 21cqw; transform-style: preserve-3d; transform-origin: 50% 100%; transform: perspective(210cqw) rotateX(calc(-17deg + var(--my, 0) * 3deg)) rotateY(calc(-27deg + var(--mx, 0) * 5deg)); transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  /* Studiolicht und matte Spiegelung folgen dem Deckel. */
+  .hero { position: relative; isolation: isolate; }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E");
+    opacity: .055; will-change: opacity;
+  }
+  .laptop { position: relative; isolation: isolate; --licht: 1; }
+  .laptop::before {
+    content: ""; position: absolute; inset: -65% -50% -54% -64%; pointer-events: none;
+    background: radial-gradient(ellipse closest-side, #eac28a52, #c18b512b 45%, #af804210 72%, transparent);
+    opacity: calc(var(--licht) * (1 - .68 * var(--zu, 0)));
+    transform: translateY(calc(10% * var(--zu, 0)));
+  }
+  .laptop-boden::after {
+    content: ""; position: absolute; top: 100%; left: 3%; width: 94%; height: 8cqw;
+    transform-origin: top; transform: translateZ(-1.85cqw) rotateX(-90deg);
+    background: linear-gradient(90deg, transparent, #fff2dc 12%, #a28c78 45%, #ffebcb 72%, transparent);
+    mask-image: linear-gradient(#000, #0003 37%, transparent);
+    filter: blur(.65cqw); pointer-events: none;
+    opacity: calc(var(--licht) * (.28 - .17 * var(--zu, 0)));
+  }
+  @media (max-width: 999px) {
+    .laptop { --licht: .48; }
+    .hero::after { opacity: .03; }
+  }
+  .laptop-3d { --b: 71cqw; --h: 45.8cqw; --t: 46.3cqw; --d: 1.5cqw; position: relative; width: var(--b); height: var(--h); margin: 4cqw 0 0 21cqw; transform-style: preserve-3d; transform-origin: 50% 100%; will-change: transform; transform: perspective(210cqw) rotateX(-17deg) rotateY(-27deg); }
   .laptop-deckel { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 100%; transform: rotateX(calc(13deg - var(--zu, 0) * 102.8deg)); animation: aufklappen 1.6s 0.25s cubic-bezier(0.3, 0.7, 0.2, 1) backwards; }
   .laptop-deckel > * { position: absolute; inset: 0; border-radius: 2cqw 2cqw 0.8cqw 0.8cqw; }
   .laptop-deckel > i { background: linear-gradient(90deg, #77777c, #a9a9ae 60%, #5c5c61); transform: translateZ(calc(var(--n) * -0.14cqw)); }
@@ -772,18 +798,35 @@
 
   // Laptop neigt sich leicht mit der Maus (nur mit Maus, nicht bei reduzierter Bewegung)
   const laptop = document.getElementById("laptop");
-  // Beim Runterscrollen klappt er zu, beim Hochscrollen wieder auf (--zu: 0 = offen, 1 = zu)
+  // Nur die 3D-Ebene bewegen. Die Maus verändert keine vererbten CSS-Werte.
+  const modell = laptop.querySelector(".laptop-3d");
+  let offen = 1, mx = 0, my = 0, laptopFrame = 0;
+  const dreheLaptop = () => {
+    laptopFrame = 0;
+    modell.style.transform = "perspective(210cqw) rotateX(" + (-17 + my * 3 * offen) +
+      "deg) rotateY(" + ((-27 + mx * 5) * offen) + "deg)";
+  };
   const klappeLaptop = () => {
     if (ruhig.matches) return;
     const r = laptop.getBoundingClientRect();
-    const p = klemme((window.scrollY - 20) / (r.top + window.scrollY + r.height * 0.3 - 20));
-    laptop.style.setProperty("--zu", (p * p * (3 - 2 * p)).toFixed(4));
+    const p = klemme((window.scrollY - 20) / (r.top + window.scrollY + r.height * 0.50 - 20));
+    const zu = Number((p * p * (3 - 2 * p)).toFixed(4));
+    if (offen === 1 - zu) return;
+    offen = 1 - zu;
+    laptop.style.setProperty("--zu", zu);
+    if (laptopFrame) cancelAnimationFrame(laptopFrame);
+    modell.style.transition = "none";
+    dreheLaptop();
   };
   if (window.matchMedia("(hover: hover)").matches && !ruhig.matches) {
     document.querySelector(".hero").addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
-      laptop.style.setProperty("--mx", (e.clientX / innerWidth * 2 - 1).toFixed(3));
-      laptop.style.setProperty("--my", (1 - e.clientY / innerHeight * 2).toFixed(3));
+      if (e.pointerType !== "mouse" || ruhig.matches || !offen) return;
+      mx = e.clientX / innerWidth * 2 - 1;
+      my = 1 - e.clientY / innerHeight * 2;
+      if (!laptopFrame) laptopFrame = requestAnimationFrame(() => {
+        modell.style.transition = "transform 75ms ease-out";
+        dreheLaptop();
+      });
     }, { passive: true });
   }
 
@@ -837,7 +880,8 @@
   window.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse") return;
     mausX = e.clientX; mausY = e.clientY;
-    pruefeMaus();
+    const link = e.target.closest("#namen a");
+    if (link) zeige(namen.indexOf(link));
   }, { passive: true });
   document.documentElement.addEventListener("mouseleave", () => { mausX = -1; });
   namen.forEach((n, i) => {
